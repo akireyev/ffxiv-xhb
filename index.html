@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FFXIV Second-Screen WXHB &amp; XHB Reference — WHM, SGE, PLD, GNB, DRG, DNC</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151b23'/%3E%3Cpolygon points='16,5 21,10 16,15 11,10' fill='%23f59e0b'/%3E%3Cpolygon points='22,11 27,16 22,21 17,16' fill='%2334d399'/%3E%3Cpolygon points='16,17 21,22 16,27 11,22' fill='%2338bdf8'/%3E%3Cpolygon points='10,11 15,16 10,21 5,16' fill='%23f87171'/%3E%3C/svg%3E" />
-  <meta name="description" content="Glanceable spatial Cross Hotbar (WXHB Set 2, Primary Set 1, Shared Set 8, and L3/R3) second-screen reference with plain-English hints, combo chords, and level-sync filters." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131922'/%3E%3Cpolygon points='16,5 21,10 16,15 11,10' fill='%23f59e0b'/%3E%3Cpolygon points='22,11 27,16 22,21 17,16' fill='%2310b981'/%3E%3Cpolygon points='16,17 21,22 16,27 11,22' fill='%230ea5e9'/%3E%3Cpolygon points='10,11 15,16 10,21 5,16' fill='%23ef4444'/%3E%3C/svg%3E" />
+  <meta name="description" content="Glanceable spatial Cross Hotbar (WXHB Set 2, Primary Set 1, Shared Set 8, and L3/R3) second-screen reference with bold Red/Green/Blue/Yellow action cards, combo chords, and level-sync filters." />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -14,45 +14,45 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--background, #0d1117);
-      color: var(--foreground, #e6edf3);
+      background-color: var(--background, #0b0f14);
+      color: var(--foreground, #eef2f7);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
-      max-width: 1640px;
+      max-width: 1760px;
       margin: 0 auto;
-      padding: 10px 12px 16px;
+      padding: 8px 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* Header & Control Strips */
+    /* Compact Top Control Bar */
     .topbar {
-      background-color: var(--card, #151b23);
-      border: 1px solid var(--border, #2a323e);
+      background-color: var(--card, #131922);
+      border: 1px solid var(--border, #26303d);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 6px 9px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       min-width: 0;
     }
 
     .page-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       letter-spacing: -0.01em;
       margin: 0;
       white-space: nowrap;
@@ -72,60 +72,55 @@
 
     .ctrl-btn {
       appearance: none;
-      border: 1px solid var(--border, #2c3440);
-      background-color: var(--background, #0d1117);
-      color: var(--muted-foreground, #939da8);
+      border: 1px solid var(--border, #2a3340);
+      background-color: var(--background, #0b0f14);
+      color: var(--muted-foreground, #94a0ad);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 650;
       line-height: 1;
-      padding: 7px 10px;
-      border-radius: 7px;
+      padding: 6px 9px;
+      border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
     .ctrl-btn:hover {
-      color: var(--foreground, #e6edf3);
-      border-color: var(--muted-foreground, #6e7885);
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.98);
+      color: var(--foreground, #eef2f7);
+      border-color: var(--muted-foreground, #73808f);
     }
 
     .ctrl-btn.is-active {
-      background-color: var(--foreground, #e6edf3);
-      color: var(--background, #0d1117);
-      border-color: var(--foreground, #e6edf3);
+      background-color: var(--foreground, #eef2f7);
+      color: var(--background, #0b0f14);
+      border-color: var(--foreground, #eef2f7);
     }
 
     .ctrl-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .group-label {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--muted-foreground, #8b949e);
-      margin-right: 2px;
+      font-weight: 650;
+      color: var(--muted-foreground, #8b95a1);
       white-space: nowrap;
     }
 
-    /* Sub-bar: Stick Clicks + Quick Chords */
+    /* Slim Stick & Chord Strip */
     .subbar {
-      background-color: var(--card, #151b23);
-      border: 1px solid var(--border, #2a323e);
+      background-color: var(--card, #131922);
+      border: 1px solid var(--border, #26303d);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 5px 9px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .stick-strip {
@@ -139,36 +134,39 @@
       appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border, #2c3440);
-      background-color: var(--background, #0d1117);
-      color: var(--foreground, #e6edf3);
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      background-color: rgba(245, 158, 11, 0.12);
+      color: var(--foreground, #eef2f7);
       font-size: 12px;
       cursor: pointer;
-      text-align: left;
-      transition: border-color 0.14s ease, background-color 0.14s ease;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
 
     .stick-pill:hover,
     .stick-pill.is-selected {
-      border-color: var(--foreground, #e6edf3);
+      border-color: #fbbf24;
+      background-color: rgba(245, 158, 11, 0.22);
     }
 
     .stick-key {
-      font-weight: 800;
-      padding: 2px 5px;
+      font-weight: 850;
+      padding: 1px 5px;
       border-radius: 4px;
-      background-color: rgba(148, 163, 184, 0.18);
-      color: var(--foreground, #e6edf3);
+      background-color: rgba(245, 158, 11, 0.25);
+      color: #fde68a;
       font-size: 12px;
+    }
+
+    html.light .stick-key {
+      color: #92400e;
     }
 
     .hw-note {
       font-size: 12px;
-      color: var(--muted-foreground, #8b949e);
-      padding-left: 4px;
+      color: var(--muted-foreground, #8b95a1);
     }
 
     .chord-strip {
@@ -181,235 +179,262 @@
 
     .chord-btn {
       appearance: none;
-      border: 1px solid var(--border, #2c3440);
-      background-color: var(--background, #0d1117);
-      color: var(--foreground, #e6edf3);
+      border: 1px solid var(--border, #2c3543);
+      background-color: var(--background, #0b0f14);
+      color: var(--foreground, #eef2f7);
       font-size: 12px;
-      font-weight: 600;
-      padding: 5px 9px;
+      font-weight: 650;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
 
     .chord-btn:hover {
-      border-color: var(--muted-foreground, #8b949e);
+      border-color: var(--muted-foreground, #8b95a1);
     }
 
     .chord-btn.is-active {
       background-color: #d97706;
-      border-color: #f59e0b;
+      border-color: #fbbf24;
       color: #ffffff;
     }
 
-    /* Deck Containers */
-    .deck-section {
+    /* Main Decks Canvas — ZERO vertical divider banners between Set 2 & Set 1 */
+    .decks-stack {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .deck-heading-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      padding: 0 2px;
-    }
-
-    .deck-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted-foreground, #939da8);
-      margin: 0;
-    }
-
-    .deck-subtitle {
-      font-size: 12px;
-      color: var(--muted-foreground, #8b949e);
     }
 
     .halves-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
-    @media (min-width: 1080px) {
+    @media (min-width: 980px) {
       .halves-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     .trigger-panel {
-      background-color: var(--card, #151b23);
-      border: 1px solid var(--border, #2a323e);
+      background-color: var(--card, #131922);
+      border: 1px solid var(--border, #26303d);
       border-radius: 12px;
-      padding: 9px 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      padding: 8px;
       min-width: 0;
     }
 
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border, #262e39);
-      flex-wrap: wrap;
+    .panel-tone-lt {
+      border-top: 2px solid rgba(245, 158, 11, 0.55);
     }
 
-    .trigger-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      padding: 4px 9px;
-      border-radius: 6px;
+    .panel-tone-rt {
+      border-top: 2px solid rgba(56, 189, 248, 0.55);
     }
 
-    .trigger-lt-first {
-      background-color: rgba(217, 119, 6, 0.16);
-      color: #f59e0b;
-    }
-
-    .trigger-rt-first {
-      background-color: rgba(13, 148, 136, 0.18);
-      color: #2dd4bf;
-    }
-
-    .panel-summary {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted-foreground, #939da8);
-    }
-
-    /* Spatial Cross + Diamond Clusters */
-    .clusters-grid {
+    /*
+     * 9-Track Spatial Cross + Diamond Grid (>= 600px):
+     * Cols 1..4 = D-Pad Cross | Col 5 = 10px separator | Cols 6..9 = Face Diamond
+     * Row 1: [1: Left Head] [2..3: Up]   [4..6: Space] [7..8: Y] [9: Right Head]
+     * Row 2: [1..2: Left]   [3..4: Right] [5: Gap]     [6..7: X] [8..9: B]
+     * Row 3: [1: Space]     [2..3: Down] [4..6: Space] [7..8: A] [9: Space]
+     */
+    .xhb-half-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      align-items: center;
-    }
-
-    @media (min-width: 600px) {
-      .clusters-grid {
-        grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-        gap: 8px;
-      }
-    }
-
-    .cluster-divider {
-      display: none;
-      align-self: stretch;
-      background-color: var(--border, #252d38);
-    }
-
-    @media (min-width: 600px) {
-      .cluster-divider {
-        display: block;
-      }
-    }
-
-    .cluster-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .cluster-caption {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted-foreground, #7d8692);
-      text-align: center;
-      letter-spacing: 0.02em;
-    }
-
-    /* 4-column Diamond Grid: every tile spans 2 of 4 columns (50% cluster width!) */
-    .diamond-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr)) 10px repeat(4, minmax(0, 1fr));
       gap: 6px;
       align-items: stretch;
     }
 
-    .pos-top {
-      grid-column: 2 / span 2;
-      grid-row: 1;
+    .cell-head-left  { grid-column: 1 / span 1; grid-row: 1; }
+    .cell-dpad-up    { grid-column: 2 / span 2; grid-row: 1; }
+    .cell-face-y     { grid-column: 7 / span 2; grid-row: 1; }
+    .cell-head-right { grid-column: 9 / span 1; grid-row: 1; }
+
+    .cell-dpad-left  { grid-column: 1 / span 2; grid-row: 2; }
+    .cell-dpad-right { grid-column: 3 / span 2; grid-row: 2; }
+    .cell-mid-sep    { grid-column: 5 / span 1; grid-row: 1 / span 3; justify-self: center; width: 1px; background-color: var(--border, #242e3b); opacity: 0.7; }
+    .cell-face-x     { grid-column: 6 / span 2; grid-row: 2; }
+    .cell-face-b     { grid-column: 8 / span 2; grid-row: 2; }
+
+    .cell-dpad-down  { grid-column: 2 / span 2; grid-row: 3; }
+    .cell-face-a     { grid-column: 7 / span 2; grid-row: 3; }
+
+    /* Narrow phones (< 600px): stack D-Pad Cross above Face Diamond so cards stay wide */
+    @media (max-width: 599px) {
+      .xhb-half-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .cell-head-left  { grid-column: 1 / span 1; grid-row: 1; }
+      .cell-dpad-up    { grid-column: 2 / span 2; grid-row: 1; }
+      .cell-head-right { grid-column: 4 / span 1; grid-row: 1; }
+      .cell-dpad-left  { grid-column: 1 / span 2; grid-row: 2; }
+      .cell-dpad-right { grid-column: 3 / span 2; grid-row: 2; }
+      .cell-dpad-down  { grid-column: 2 / span 2; grid-row: 3; }
+      .cell-mid-sep    { display: none; }
+      .cell-face-y     { grid-column: 2 / span 2; grid-row: 4; margin-top: 6px; }
+      .cell-face-x     { grid-column: 1 / span 2; grid-row: 5; }
+      .cell-face-b     { grid-column: 3 / span 2; grid-row: 5; }
+      .cell-face-a     { grid-column: 2 / span 2; grid-row: 6; }
     }
 
-    .pos-left {
-      grid-column: 1 / span 2;
-      grid-row: 2;
+    /* Corner Header Boxes (<left head> and <right head>) */
+    .corner-box {
+      border-radius: 9px;
+      padding: 6px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+      border: 1px solid var(--border, #2b3544);
+      background-color: var(--background, #0b0f14);
+      min-width: 0;
     }
 
-    .pos-right {
-      grid-column: 3 / span 2;
-      grid-row: 2;
+    .corner-box-lt {
+      background-color: rgba(245, 158, 11, 0.13);
+      border-color: rgba(245, 158, 11, 0.42);
     }
 
-    .pos-bottom {
-      grid-column: 2 / span 2;
-      grid-row: 3;
+    .corner-box-rt {
+      background-color: rgba(14, 165, 233, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
     }
 
-    /* Action Tile */
+    .corner-deck-tag {
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.05;
+      color: var(--muted-foreground, #9aa5b2);
+      letter-spacing: 0.02em;
+    }
+
+    .corner-trigger {
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .corner-box-lt .corner-trigger { color: #fbbf24; }
+    .corner-box-rt .corner-trigger { color: #38bdf8; }
+    html.light .corner-box-lt .corner-trigger { color: #b45309; }
+    html.light .corner-box-rt .corner-trigger { color: #0369a1; }
+
+    .corner-summary {
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.18;
+      color: var(--muted-foreground, #a3aebc);
+      word-break: break-word;
+    }
+
+    /* Larger, High-Contrast Red/Green/Blue/Yellow Action Cards */
     .action-tile {
       appearance: none;
       width: 100%;
       text-align: left;
-      background-color: var(--background, #0d1117);
-      border: 1px solid var(--border, #2b3340);
-      border-radius: 9px;
-      padding: 6px 8px 7px;
+      border-radius: 10px;
+      padding: 7px 9px 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 3px;
-      min-height: 70px;
+      gap: 4px;
+      min-height: 92px;
       position: relative;
-      transition: transform 0.1s ease, background-color 0.14s ease, opacity 0.16s ease, border-color 0.14s ease;
+      border: 1px solid var(--border, #2b3442);
+      border-left-width: 4px;
+      background-color: var(--background, #0e131a);
+      transition: transform 0.1s ease, filter 0.12s ease, opacity 0.15s ease, box-shadow 0.12s ease;
     }
 
     .is-wxhb-zoom .action-tile {
-      min-height: 98px;
-      padding: 9px 11px 10px;
-      gap: 5px;
+      min-height: 126px;
+      padding: 10px 12px 11px;
+      gap: 6px;
     }
 
     .action-tile:hover {
-      border-color: var(--muted-foreground, #7d8794);
+      filter: brightness(1.1);
     }
 
+    .action-tile:active {
+      transform: scale(0.985);
+    }
+
+    /* Full-Card Red / Green / Blue / Yellow Role Breakdown */
+    .tile-role-heal {
+      background-color: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.36);
+      border-left-color: #10b981;
+    }
+    .tile-role-heal .tile-effect { color: #6ee7b7; }
+    .tile-role-heal .tile-cd { background-color: rgba(16, 185, 129, 0.24); color: #a7f3d0; }
+
+    .tile-role-mit {
+      background-color: rgba(14, 165, 233, 0.15);
+      border-color: rgba(56, 189, 248, 0.38);
+      border-left-color: #0ea5e9;
+    }
+    .tile-role-mit .tile-effect { color: #7dd3fc; }
+    .tile-role-mit .tile-cd { background-color: rgba(14, 165, 233, 0.24); color: #bae6fd; }
+
+    .tile-role-util {
+      background-color: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.36);
+      border-left-color: #f59e0b;
+    }
+    .tile-role-util .tile-effect { color: #fde68a; }
+    .tile-role-util .tile-cd { background-color: rgba(245, 158, 11, 0.24); color: #fef3c7; }
+
+    .tile-role-dps {
+      background-color: rgba(239, 68, 68, 0.14);
+      border-color: rgba(248, 113, 113, 0.36);
+      border-left-color: #ef4444;
+    }
+    .tile-role-dps .tile-effect { color: #fca5a5; }
+    .tile-role-dps .tile-cd { background-color: rgba(239, 68, 68, 0.24); color: #fecaca; }
+
+    .tile-role-flex {
+      background-color: rgba(148, 163, 184, 0.06);
+      border-color: rgba(148, 163, 184, 0.22);
+      border-left-color: #64748b;
+    }
+    .tile-role-flex .tile-effect { color: var(--muted-foreground, #94a3b8); }
+    .tile-role-flex .tile-cd { background-color: rgba(148, 163, 184, 0.16); color: var(--muted-foreground, #94a3b8); }
+
+    /* Light-theme high-contrast adjustments */
+    html.light .tile-role-heal .tile-effect, html.light .tile-role-heal .tile-cd { color: #065f46; }
+    html.light .tile-role-mit  .tile-effect, html.light .tile-role-mit  .tile-cd { color: #075985; }
+    html.light .tile-role-util .tile-effect, html.light .tile-role-util .tile-cd { color: #92400e; }
+    html.light .tile-role-dps  .tile-effect, html.light .tile-role-dps  .tile-cd { color: #991b1b; }
+
     .action-tile.is-selected {
-      border-color: var(--foreground, #e6edf3);
-      background-color: rgba(148, 163, 184, 0.1);
+      box-shadow: 0 0 0 2px var(--foreground, #eef2f7);
     }
 
     .action-tile.is-dimmed {
-      opacity: 0.24;
+      opacity: 0.18;
+      filter: grayscale(0.4);
     }
 
     .action-tile.is-sync-locked {
-      opacity: 0.3;
+      opacity: 0.26;
       border-style: dashed;
     }
 
     .action-tile.is-chord-hit {
-      border-color: #f59e0b;
-      background-color: rgba(217, 119, 6, 0.12);
+      box-shadow: 0 0 0 2px #fbbf24;
     }
 
+    /* Card Internal Typography Hierarchy */
     .tile-top {
       display: flex;
       align-items: center;
@@ -428,90 +453,88 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 20px;
+      min-width: 21px;
       height: 20px;
       padding: 0 5px;
       border-radius: 5px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 850;
       line-height: 1;
-      background-color: rgba(148, 163, 184, 0.16);
-      color: var(--foreground, #e6edf3);
+      background-color: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    html.light .btn-cap {
+      background-color: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
     }
 
     .kishi-cap {
       display: inline-flex;
       align-items: center;
-      height: 19px;
+      height: 20px;
       padding: 0 5px;
       border-radius: 4px;
       font-size: 12px;
-      font-weight: 700;
-      background-color: rgba(245, 158, 11, 0.16);
-      color: #f59e0b;
+      font-weight: 800;
+      background-color: rgba(245, 158, 11, 0.26);
+      color: #fde68a;
     }
 
-    .role-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    html.light .kishi-cap {
+      color: #92400e;
+    }
+
+    .tile-cd {
       font-size: 12px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Harmonious Non-Purple Role Tags */
-    .role-heal {
-      background-color: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-    }
-
-    .role-mit {
-      background-color: rgba(14, 165, 233, 0.16);
-      color: #38bdf8;
-    }
-
-    .role-util {
-      background-color: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-    }
-
-    .role-dps {
-      background-color: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-    }
-
-    .role-flex {
-      background-color: rgba(148, 163, 184, 0.12);
-      color: var(--muted-foreground, #8b949e);
-    }
-
-    .tile-name {
-      font-size: 13.5px;
       font-weight: 750;
-      line-height: 1.18;
-      letter-spacing: -0.01em;
-      color: var(--foreground, #e6edf3);
+      padding: 1px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    /* Hero Action Effect — Primary Glanceable Focus */
+    .tile-effect {
+      font-size: 15px;
+      font-weight: 850;
+      line-height: 1.14;
+      letter-spacing: -0.015em;
       word-break: break-word;
     }
 
+    .is-wxhb-zoom .tile-effect {
+      font-size: 18.5px;
+    }
+
+    /* Official FFXIV Action Name + Cue */
+    .tile-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .tile-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--foreground, #eef2f7);
+    }
+
     .is-wxhb-zoom .tile-name {
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .tile-chain {
-      font-size: 12px;
-      font-weight: 600;
-      color: #2dd4bf;
-      line-height: 1.15;
+      font-weight: 650;
+      opacity: 0.88;
     }
 
     .tile-hint {
       font-size: 12px;
-      line-height: 1.25;
-      color: var(--muted-foreground, #98a2ad);
+      line-height: 1.2;
+      color: var(--muted-foreground, #b0bac6);
     }
 
     .is-wxhb-zoom .tile-hint {
@@ -520,21 +543,25 @@
 
     .tile-sync-warn {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: #fbbf24;
-      line-height: 1.2;
+      line-height: 1.15;
+    }
+
+    html.light .tile-sync-warn {
+      color: #b45309;
     }
 
     .chord-step-badge {
       position: absolute;
-      top: -7px;
+      top: -8px;
       right: -6px;
-      min-width: 22px;
-      height: 22px;
+      min-width: 23px;
+      height: 23px;
       padding: 0 6px;
       border-radius: 999px;
-      background-color: #f59e0b;
-      color: #0d1117;
+      background-color: #fbbf24;
+      color: #0b0f14;
       font-size: 12px;
       font-weight: 900;
       display: inline-flex;
@@ -542,17 +569,17 @@
       justify-content: center;
     }
 
-    /* Footer Inspector & Role Filter Legend */
+    /* Compact Bottom Coaching & Role Spotlight Bar */
     .inspector-bar {
-      background-color: var(--card, #151b23);
-      border: 1px solid var(--border, #2a323e);
+      background-color: var(--card, #131922);
+      border: 1px solid var(--border, #26303d);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 7px 11px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .inspector-detail {
@@ -566,26 +593,30 @@
     .inspector-headline {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 750;
     }
 
     .inspector-chord {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 750;
       padding: 2px 7px;
       border-radius: 5px;
-      background-color: var(--background, #0d1117);
-      border: 1px solid var(--border, #2c3440);
-      color: #f59e0b;
+      background-color: var(--background, #0b0f14);
+      border: 1px solid var(--border, #2c3543);
+      color: #fbbf24;
+    }
+
+    html.light .inspector-chord {
+      color: #b45309;
     }
 
     .inspector-body {
-      font-size: 12.5px;
-      line-height: 1.35;
-      color: var(--muted-foreground, #9da7b3);
+      font-size: 12px;
+      line-height: 1.32;
+      color: var(--muted-foreground, #9da8b5);
     }
 
     .legend-strip {
@@ -597,21 +628,29 @@
 
     .legend-pill {
       appearance: none;
-      border: 1px solid var(--border, #2c3440);
-      background-color: var(--background, #0d1117);
       border-radius: 999px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 750;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      color: var(--foreground, #e6edf3);
+      border: 1px solid transparent;
     }
 
+    .pill-heal { background-color: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #6ee7b7; }
+    .pill-mit  { background-color: rgba(14, 165, 233, 0.16); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+    .pill-util { background-color: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .pill-dps  { background-color: rgba(239, 68, 68, 0.16);  border-color: rgba(248, 113, 113, 0.4); color: #fca5a5; }
+
+    html.light .pill-heal { color: #065f46; }
+    html.light .pill-mit  { color: #075985; }
+    html.light .pill-util { color: #92400e; }
+    html.light .pill-dps  { color: #991b1b; }
+
     .legend-pill.is-active {
-      border-color: var(--foreground, #e6edf3);
+      box-shadow: 0 0 0 2px var(--foreground, #eef2f7);
     }
 
     .dot {
@@ -620,29 +659,28 @@
       border-radius: 999px;
       display: inline-block;
     }
-    .dot-heal { background-color: #34d399; }
-    .dot-mit  { background-color: #38bdf8; }
-    .dot-util { background-color: #fbbf24; }
-    .dot-dps  { background-color: #f87171; }
+    .dot-heal { background-color: #10b981; }
+    .dot-mit  { background-color: #0ea5e9; }
+    .dot-util { background-color: #f59e0b; }
+    .dot-dps  { background-color: #ef4444; }
   </style>
 </head>
 <body>
   <div id="appRoot" class="app-shell">
-    <!-- Top Navigation & View Bar -->
+    <!-- Top Bar -->
     <header class="topbar">
       <div class="brand-group">
-        <h1 class="page-title">FFXIV Second-Screen XHB</h1>
+        <h1 class="page-title">FFXIV XHB HUD</h1>
         <nav id="jobTabs" class="tab-strip" aria-label="Job Selector"></nav>
       </div>
 
       <div class="ctrl-group">
-        <span class="group-label">View:</span>
         <div id="deckTabs" class="tab-strip" role="group" aria-label="Hotbar View Mode">
-          <button id="viewFullBtn" type="button" class="ctrl-btn is-active" data-view="full">Full HUD (WXHB + Set 1)</button>
-          <button id="viewWxhbBtn" type="button" class="ctrl-btn" data-view="wxhb">WXHB Zoom (Set 2)</button>
+          <button id="viewFullBtn" type="button" class="ctrl-btn is-active" data-view="full">Full HUD</button>
+          <button id="viewWxhbBtn" type="button" class="ctrl-btn" data-view="wxhb">WXHB Zoom</button>
         </div>
 
-        <span class="group-label" style="margin-left: 4px;">Sync:</span>
+        <span class="group-label" style="margin-left: 3px;">Sync:</span>
         <div id="syncTabs" class="tab-strip" role="group" aria-label="Level Sync Filter">
           <button id="sync100Btn" type="button" class="ctrl-btn is-active" data-sync="100">100</button>
           <button id="sync90Btn" type="button" class="ctrl-btn" data-sync="90">90</button>
@@ -656,36 +694,35 @@
       </div>
     </header>
 
-    <!-- Stick Clicks, Hardware Reminders & 1-Tap Combo Chords -->
+    <!-- Stick Clicks & Quick Chords -->
     <section class="subbar" aria-label="Stick Clicks and Combo Chords">
       <div class="stick-strip">
         <button id="l3StickBtn" type="button" class="stick-pill">
           <span class="stick-key">L3</span>
-          <span><strong>Sprint</strong> (10s/20s speed)</span>
+          <span><strong>Sprint</strong> (Speed)</span>
         </button>
         <button id="r3StickBtn" type="button" class="stick-pill">
           <span class="stick-key">R3</span>
-          <span><strong>Focus Snap</strong> (&lt;f&gt; / re-lock)</span>
+          <span><strong>Snap &lt;f&gt;</strong> (Focus)</span>
         </button>
-        <span class="hw-note">Kishi V2: <strong>L4 = ←</strong> (Mit/Panic) • <strong>R4 = →</strong> (Cycle/Utility) • <strong>RB</strong> (Sheathed Set 8)</span>
+        <span class="hw-note">Kishi: <strong>L4=←</strong> • <strong>R4=→</strong> • <strong>RB</strong>=Set 8</span>
       </div>
 
       <div id="chordStrip" class="chord-strip" aria-label="Combo Chords"></div>
     </section>
 
-    <!-- Main Cross Hotbar Spatial Canvas -->
-    <main id="hotbarCanvas" class="deck-section" style="gap: 12px;"></main>
+    <!-- Main Cross Hotbar Spatial Canvas (Set 2 directly above Set 1 with zero banner gap) -->
+    <main id="hotbarCanvas" class="decks-stack"></main>
 
-    <!-- Bottom Action Coaching Readout & Role Spotlight Filter -->
+    <!-- Bottom Action Coaching Readout & Red/Green/Blue/Yellow Role Spotlight -->
     <footer class="inspector-bar" aria-live="polite">
       <div id="inspectorBox" class="inspector-detail"></div>
 
-      <div class="legend-strip" aria-label="Spotlight by Role">
-        <span class="group-label">Spotlight:</span>
-        <button id="filterHealBtn" type="button" class="legend-pill" data-role="heal"><span class="dot dot-heal"></span>Heal / HoT</button>
-        <button id="filterMitBtn" type="button" class="legend-pill" data-role="mit"><span class="dot dot-mit"></span>Mit / Shield</button>
-        <button id="filterUtilBtn" type="button" class="legend-pill" data-role="util"><span class="dot dot-util"></span>Utility / MP / Res</button>
-        <button id="filterDpsBtn" type="button" class="legend-pill" data-role="dps"><span class="dot dot-dps"></span>Damage / Burst</button>
+      <div class="legend-strip" aria-label="Spotlight by Role Color">
+        <button id="filterHealBtn" type="button" class="legend-pill pill-heal" data-role="heal"><span class="dot dot-heal"></span>Heal</button>
+        <button id="filterMitBtn" type="button" class="legend-pill pill-mit" data-role="mit"><span class="dot dot-mit"></span>Mit / Shield</button>
+        <button id="filterUtilBtn" type="button" class="legend-pill pill-util" data-role="util"><span class="dot dot-util"></span>Utility / MP</button>
+        <button id="filterDpsBtn" type="button" class="legend-pill pill-dps" data-role="dps"><span class="dot dot-dps"></span>Damage</button>
         <button id="clearFilterBtn" type="button" class="ctrl-btn" style="display: none;">Reset</button>
       </div>
     </footer>
@@ -695,13 +732,15 @@
     const STICK_DATA = {
       L3: {
         name: "Sprint (Individual Macro #98)",
+        effect: "20s / 10s Movement Burst",
         chord: "Click Left Stick (L3)",
-        tag: "60s CD",
+        tag: "60s",
         role: "util",
         tip: "Instant movement speed boost (20s if clicked before combat starts, 10s in combat). Click L3 right before your tank pulls wall-to-wall so you stay in range without burning heals."
       },
       R3: {
         name: "Snap to Focus + Auto-Recover (Individual Macro #99)",
+        effect: "Target Focus <f> / Re-Lock",
         chord: "Click Right Stick (R3)",
         tag: "Instant",
         role: "util",
@@ -713,18 +752,18 @@
       WHM: {
         code: "WHM",
         label: "WHM (White Mage)",
-        defaultInspectNote: "Tap any tile to see full tactical coaching, or tap a Chord pill above to light up multi-button sequences.",
+        defaultInspectNote: "Green = Heal/HoT • Blue = Mit/Shield • Yellow = Utility/MP/Res • Red = Damage. Tap any card for full coaching or tap a Chord above.",
         chords: [
           {
             id: "whm-raise",
             label: "0-MP Instant Raise",
-            note: "Hold LT the entire time: tap R4/→ (Swiftcast), squeeze RT + Y (Thin Air), then tap ↑ (Raise) for an instant 0-MP resurrect.",
+            note: "Keep LT held the whole time: tap R4/→ (Swiftcast), squeeze RT + Y (Thin Air), then tap ↑ (Raise) for an instant 0-MP resurrect.",
             steps: ["s1_lt_right", "s2_lt_y", "s2_lt_up"]
           },
           {
             id: "whm-pull",
             label: "Wall-to-Wall Pull",
-            note: "Benison + Regen while running → Holy III ×3–4 (weave Asylum + Assize) → wait out 7s stun lock → Benediction at ~25–30% HP.",
+            note: "Benison + Regen on run → Holy III ×3–4 (weave Asylum + Assize) → wait out 7s stun lock → Benediction at ~25–30% HP.",
             steps: ["s1_rt_left", "s2_rt_a", "s1_lt_b", "s2_lt_b", "s1_lt_a", "s2_rt_left"]
           },
           {
@@ -735,76 +774,80 @@
           },
           {
             id: "whm-burst",
-            label: "2m Movement Burst",
-            note: "Tap Presence of Mind for +20% speed and press the same button 3× for instant AoE Glare IV cleaves + dump Afflatus Misery.",
+            label: "2m PoM Burst",
+            note: "Tap Presence of Mind (+20% speed) → press the same B button 3× for instant AoE Glare IV cleaves + dump Afflatus Misery.",
             steps: ["s2_rt_b", "s1_rt_y"]
           }
         ],
         set2: {
-          title: "Set 2 — Top HUD Row (WXHB Visual Mirror)",
-          subtitle: "Always visible above Set 1 • Squeeze second trigger while holding first",
           left: {
-            trigger: "HOLD LT → +RT",
-            summary: "Set 2 Left: Raid Cooldowns, MP & Res",
+            deckTag: "WXHB L",
+            triggerShort: "LT→RT",
+            triggerFull: "HOLD LT → +RT",
+            rightHead: "Raid CDs\n& Res",
             tone: "lt",
             slots: {
-              up:    { id: "s2_lt_up",    name: "Raise",               tag: "8s • 2400 MP", role: "util", lv: 12, hint: "Resurrect ally • chain from LT+→ & Thin Air", tip: "Keep LT held: tap → (Swiftcast), squeeze RT + Y (Thin Air), then tap ↑ (Raise). Wait for newly raised allies' 5s invulnerability before single-target healing." },
-              left:  { id: "s2_lt_left",  name: "Temperance",          chain: "→ Divine Caress (Lv.100)", tag: "120s Mit", role: "mit", lv: 80, hint: "10% party mit + 20% heal → tap 2× for shield", tip: "Reduces party damage by 10% (50y) and boosts healing magic by 20% for 20s. At Lv. 100, press the same L4/← button again within 30s for Divine Caress (400p party shield → 15s Regen).", syncRules: [{ max: 99, warn: "No Divine Caress follow-up <100" }] },
-              right: { id: "s2_lt_right", name: "Surecast",            tag: "120s KB Imm", role: "mit", lv: 44, hint: "6s knockback immunity + no cast interrupt", tip: "Nullifies most boss knockback and draw-in mechanics for 6s. Press when the boss castbar reaches ~70%." },
-              down:  { id: "s2_lt_down",  name: "Limit Break",         tag: "Raid LB3", role: "util", lv: 1, hint: "3 bars = full 8-man raid resurrection", tip: "Save Healer LB3 (3 full bars) for when 3+ party members or your co-healer + tank are dead—resurrects everyone within 30y to 100% HP/MP with zero Weakness debuff!" },
-              y:     { id: "s2_lt_y",     name: "Thin Air",            tag: "60s ×2 • 0 MP", role: "util", lv: 58, hint: "Next spell costs 0 MP (Raise / Medica III)", tip: "2 charges (60s recharge). Makes your very next MP-costing spell completely free—always pair with Raise (saves 2,400 MP), Cure III (1,500 MP), or Medica III (1,000 MP)." },
-              x:     { id: "s2_lt_x",     name: "Medica III",          tag: "2s GCD HoT", role: "heal", lv: 50, hint: "20y AoE heal + 15s party Regen (1,300p total)", tip: "MP fallback when Lilies/Assize/Asylum aren't enough for sustained bleed raidwides. Do not spam back-to-back—let the 15s Regen tick!", syncRules: [{ max: 95, name: "Medica II", hint: "20y AoE heal + 15s Regen (1,000p)" }] },
-              b:     { id: "s2_lt_b",     name: "Asylum",              tag: "90s Dome", role: "heal", lv: 52, hint: "24s ground HoT + +10% healing inside", tip: "Drop centered over the boss hitbox or trash pile. Restores 800p total over 24s AND boosts all healing actions on allies inside by 10% (Lv. 78+)." },
-              a:     { id: "s2_lt_a",     name: "Liturgy of the Bell", tag: "180s ×5", role: "heal", lv: 90, hint: "5×400p AoE burst when YOU take damage", tip: "Fires a 400p 20y AoE heal each time YOU (the WHM) take damage (up to 5 hits over 20s). Press LT→RT + A a second time to manually detonate remaining stacks for 200p each." }
+              up:    { id: "s2_lt_up",    effect: "Resurrect Ally",        name: "Raise",               tag: "2400 MP", role: "util", lv: 12, hint: "Chain LT+→ Swift + Y Thin Air", tip: "Keep LT held: tap → (Swiftcast), squeeze RT + Y (Thin Air), then tap ↑ (Raise). Wait for newly raised allies' 5s invulnerability before single-target healing." },
+              left:  { id: "s2_lt_left",  effect: "10% Mit + Raid Shield", name: "Temperance",          chain: "→ Caress", tag: "120s", role: "mit", lv: 80, hint: "+20% heals • tap 2× for shield", tip: "Reduces party damage by 10% (50y) and boosts healing magic by 20% for 20s. At Lv. 100, press L4/← again within 30s for Divine Caress (400p party shield → 15s Regen).", syncRules: [{ max: 99, effect: "10% Mit + 20% Heal", chain: "", warn: "No Caress <100" }] },
+              right: { id: "s2_lt_right", effect: "Anti-Knockback",        name: "Surecast",            tag: "120s", role: "mit", lv: 44, hint: "6s KB immune + no interrupt", tip: "Nullifies most boss knockback and draw-in mechanics for 6s. Press when the boss castbar reaches ~70%." },
+              down:  { id: "s2_lt_down",  effect: "Full Raid Res LB3",     name: "Limit Break",         tag: "LB3", role: "util", lv: 1, hint: "3 bars = 8-man 100% revive", tip: "Save Healer LB3 (3 full bars) for when 3+ party members or your co-healer + tank are dead—resurrects everyone within 30y to 100% HP/MP with zero Weakness!" },
+              y:     { id: "s2_lt_y",     effect: "Next Spell = 0 MP",     name: "Thin Air",            tag: "60s ×2", role: "util", lv: 58, hint: "Use on Raise / Medica III / Cure III", tip: "2 charges (60s recharge). Makes your very next MP-costing spell completely free—always pair with Raise (saves 2,400 MP), Cure III (1,500 MP), or Medica III (1,000 MP)." },
+              x:     { id: "s2_lt_x",     effect: "AoE Heal + Regen",      name: "Medica III",          tag: "2s GCD", role: "heal", lv: 50, hint: "20y party HoT (let 15s tick)", tip: "MP fallback when Lilies/Assize/Asylum aren't enough for sustained bleed raidwides. Do not spam back-to-back—let the 15s Regen tick!", syncRules: [{ max: 95, name: "Medica II" }] },
+              b:     { id: "s2_lt_b",     effect: "Ground HoT Dome",       name: "Asylum",              tag: "90s", role: "heal", lv: 52, hint: "24s Regen + +10% heals inside", tip: "Drop centered over the boss hitbox or trash pile. Restores 800p total over 24s AND boosts all healing actions on allies inside by 10% (Lv. 78+)." },
+              a:     { id: "s2_lt_a",     effect: "5× Reactive AoE Heal",  name: "Liturgy of the Bell", tag: "180s", role: "heal", lv: 90, hint: "400p×5 when YOU get hit", tip: "Fires a 400p 20y AoE heal each time YOU (the WHM) take damage (up to 5 hits over 20s). Press LT→RT + A a second time to manually detonate leftover stacks." }
             }
           },
           right: {
-            trigger: "HOLD RT → +LT",
-            summary: "Set 2 Right: Burst, Instants & Panic",
+            deckTag: "WXHB R",
+            triggerShort: "RT→LT",
+            triggerFull: "HOLD RT → +LT",
+            rightHead: "Burst &\nPanic",
             tone: "rt",
             slots: {
-              up:    { id: "s2_rt_up",    name: "Rescue",              tag: "120s Pull", role: "util", lv: 48, hint: "Yank target ally to your safe spot", tip: "Instantly pulls a party member within 30y to your position in combat. Only pull when you are 100% certain they won't make it out of a lethal mechanic." },
-              left:  { id: "s2_rt_left",  name: "Benediction",         tag: "180s 100% HP", role: "heal", lv: 50, hint: "Instant full 100% ST heal • plan on Pull 1", tip: "Restores 100% of target's HP regardless of health pool. Don't hoard it for emergencies that never happen—let your Pull 1 tank drop to ~25% after Holy stuns wear off and full-heal in 1 weave!" },
-              right: { id: "s2_rt_right", name: "Esuna",               tag: "Instant GCD", role: "util", lv: 10, hint: "Cleanse debuffs w/ white bar on top", tip: "Now instant-cast! Only cleanses debuffs marked with a thin white horizontal bar above the icon (Doom, Paralysis, Throttle, heavy Bleeds)." },
-              down:  { id: "s2_rt_down",  name: "Cure",                tag: "Sync <Lv.30", role: "flex", lv: 2, hint: "Sub-Lv.30 sync ONLY • ignore at Lv.30+", tip: "Used ONLY in Lv. 15–29 ARR dungeons before Cure II unlocks. At Lv. 30+, never cast Cure—fishing for the 15% Freecure proc wastes GCDs and lets tanks die.", syncRules: [{ max: 29, warn: "Primary ST heal (<Lv.30)" }] },
-              y:     { id: "s2_rt_y",     name: "Aquaveil",            tag: "60s 15% Mit", role: "mit", lv: 86, hint: "8s 15% ST damage reduction on tank/ally", tip: "Weave onto your tank via R3 right as Holy stuns end on trash pulls, before tankbusters, or onto a DPS holding Vulnerability stacks before a raidwide." },
-              x:     { id: "s2_rt_x",     name: "Tetragrammaton",      tag: "60s ×2 • 700p", role: "heal", lv: 60, hint: "Free 700p instant ST oGCD heal (2 chg)", tip: "Zero-MP 700p oGCD spot-heal (2 charges at Lv. 98+, 1 charge Lv. 60–97). Spend Blue Lilies first to feed Misery, then weave Tetra inside Glare III / Holy III.", syncRules: [{ max: 97, warn: "1 charge only (<Lv.98)" }] },
-              b:     { id: "s2_rt_b",     name: "Presence of Mind",    chain: "→ Glare IV ×3 (Lv.92)", tag: "120s Burst", role: "dps", lv: 30, hint: "+20% cast speed + 3× instant AoE Glare IV", tip: "Press every 2 minutes on cooldown! Grants 15s of 20% faster casts/GCDs AND 3 stacks of Sacred Sight (30s)—turning this same button into 3 instant 640p AoE-cleave Glare IVs for free movement.", syncRules: [{ max: 91, warn: "Speed buff only (No Glare IV <92)" }] },
-              a:     { id: "s2_rt_a",     name: "Regen",               tag: "Instant HoT", role: "heal", lv: 35, hint: "18s ST HoT (1,500p) • toss while running", tip: "Instant GCD heal-over-time totaling 1,500 potency. Toss onto your tank while sprinting between dungeon packs; inside boss fights, prefer Lilies + oGCDs first." }
+              up:    { id: "s2_rt_up",    effect: "Pull Ally to You",      name: "Rescue",              tag: "120s", role: "util", lv: 48, hint: "Yank teammate to safe spot", tip: "Instantly pulls a party member within 30y to your position in combat. Only pull when you are certain they won't escape a lethal AoE in time." },
+              left:  { id: "s2_rt_left",  effect: "100% Full ST Heal",     name: "Benediction",         tag: "180s", role: "heal", lv: 50, hint: "Instant full HP • plan on Pull 1", tip: "Restores 100% of target's HP. Don't hoard it—let your Pull 1 tank drop to ~25% after Holy stuns wear off and full-heal in 1 oGCD weave!" },
+              right: { id: "s2_rt_right", effect: "Cleanse Debuff",        name: "Esuna",               tag: "Instant", role: "util", lv: 10, hint: "White-bar debuffs (Doom/Bleed)", tip: "Instant-cast! Only cleanses debuffs marked with a thin white horizontal bar above the icon (Doom, Paralysis, Throttle, heavy Bleeds)." },
+              down:  { id: "s2_rt_down",  effect: "Lv.1–29 Sync Only",     name: "Cure",                tag: "<Lv.30", role: "flex", lv: 2, hint: "Ignore at Lv.30+ (Freecure trap)", tip: "Used ONLY in Lv. 15–29 ARR dungeons before Cure II unlocks. At Lv. 30+, never cast Cure—fishing for the 15% Freecure proc wastes GCDs.", syncRules: [{ max: 29, effect: "Basic ST Heal", warn: "Active (<Lv.30)" }] },
+              y:     { id: "s2_rt_y",     effect: "15% Tank / ST Mit",     name: "Aquaveil",            tag: "60s", role: "mit", lv: 86, hint: "8s ST damage reduction oGCD", tip: "Weave onto your tank via R3 right as Holy stuns end on trash pulls, before tankbusters, or onto a DPS holding Vulnerability stacks." },
+              x:     { id: "s2_rt_x",     effect: "Instant ST oGCD Heal",  name: "Tetragrammaton",      tag: "60s ×2", role: "heal", lv: 60, hint: "Free 700p spot-heal (after Lilies)", tip: "Zero-MP 700p oGCD spot-heal (2 charges at Lv. 98+, 1 charge Lv. 60–97). Spend Blue Lilies first to feed Misery, then weave Tetra.", syncRules: [{ max: 97, warn: "1 chg (<Lv.98)" }] },
+              b:     { id: "s2_rt_b",     effect: "+20% Spd → 3× Cleave",  name: "Presence of Mind",    chain: "→ Glare IV", tag: "120s", role: "dps", lv: 30, hint: "Tap B 3× for instant AoE nukes", tip: "Press every 2 minutes! Grants 15s of +20% cast/GCD speed AND turns into 3 instant 640p AoE-cleave Glare IVs (Lv. 92+) for free movement.", syncRules: [{ max: 91, effect: "+20% Cast/GCD Speed", chain: "", warn: "No Glare IV <92" }] },
+              a:     { id: "s2_rt_a",     effect: "Instant ST HoT",        name: "Regen",               tag: "Instant", role: "heal", lv: 35, hint: "18s 1500p • toss while running", tip: "Instant GCD heal-over-time totaling 1,500 potency. Toss onto your tank while sprinting between dungeon packs." }
             }
           }
         },
         set1: {
-          title: "Set 1 — Bottom HUD Row (Primary XHB)",
-          subtitle: "Single-trigger hold • Core casts, Lilies & Kishi L4/R4",
           left: {
-            trigger: "HOLD LT",
-            summary: "Set 1 Left: AoE, Mobility & Raid Prep",
+            deckTag: "SET 1 L",
+            triggerShort: "LT",
+            triggerFull: "HOLD LT",
+            rightHead: "AoE &\nMobility",
             tone: "lt",
             slots: {
-              up:    { id: "s1_lt_up",    name: "Medica",              tag: "2s AoE GCD", role: "heal", lv: 10, hint: "400p raw AoE heal (mainly <Lv.76 sync)", tip: "Raw 20y party heal with no HoT. Mainly used when level-synced below Lv. 76 (before Afflatus Rapture unlocks) when Medica II's Regen is already ticking." },
-              left:  { id: "s1_lt_left",  name: "Plenary Indulgence",  tag: "60s 10% Mit", role: "mit", lv: 70, hint: "10% party mit (10s) + +200p on AoE heals", tip: "Grants 10% party damage reduction for 10s AND adds +200 bonus cure potency whenever you cast Afflatus Rapture, Medica III/II, Medica, or Cure III during Confession!" },
-              right: { id: "s1_lt_right", name: "Swiftcast",           tag: "40s Instant", role: "util", lv: 18, hint: "Next spell casts instantly • hold for Raise", tip: "40s recast at Lv. 94+ (60s below Lv. 94). Keep ready for instant Raises in unknown trials/raids, or use for an instant Holy III stun opener on dungeon pulls.", syncRules: [{ max: 93, warn: "60s cooldown (<Lv.94)" }] },
-              down:  { id: "s1_lt_down",  name: "Re-Focus (<2> / <t>)", tag: "Macro #1", role: "util", lv: 1, hint: "Untargeted = focus <2>; targeted = focus <t>", tip: "Tap once after stepping out of any duty teleporter with nothing selected to re-focus Party Member <2> (your Tank), or select any Boss/Ally first to lock Focus Target onto them." },
-              y:     { id: "s1_lt_y",     name: "Aetherial Shift",     tag: "60s 15y Dash", role: "util", lv: 40, hint: "15y forward dash (unlocks early at Lv.40!)", tip: "Zooms 15 yalms straight ahead in the direction your character faces. Great for sliding out of massive boss telegraphs or keeping up with dashing tanks." },
-              x:     { id: "s1_lt_x",     name: "Afflatus Rapture",    tag: "0 MP • 1 Lily", role: "heal", lv: 76, hint: "Instant 400p AoE heal • feeds Blood Lily", tip: "Your primary 0-MP, instant-cast 20y party heal! Every cast nourishes 1/3 of your Blood Lily (Afflatus Misery), making it DPS-neutral on bosses and a DPS gain on 2+ enemies." },
-              b:     { id: "s1_lt_b",     name: "Holy III",            tag: "1.5s AoE+Stun", role: "dps", lv: 45, hint: "PBAoE spam + ~7s diminishing pack stun", tip: "WHM's strongest dungeon mitigation! 3 casts lock down an entire trash pack for ~7 seconds (4s → 2s → 1s), and its 1.5s cast leaves a 1.0s weave window for Assize/Asylum.", syncRules: [{ max: 81, name: "Holy" }] },
-              a:     { id: "s1_lt_a",     name: "Assize",              tag: "40s AoE oGCD", role: "dps", lv: 56, hint: "400p AoE dmg + 400p party heal + 5% MP", tip: "Weave on cooldown every 40 seconds! Simultaneously damages enemies (20y), heals the party for 400p, and refunds 500 MP." }
+              up:    { id: "s1_lt_up",    effect: "Raw AoE Heal Cast",     name: "Medica",              tag: "2s GCD", role: "heal", lv: 10, hint: "400p 20y (mainly <Lv.76 sync)", tip: "Raw 20y party heal with no HoT. Mainly used when level-synced below Lv. 76 (before Afflatus Rapture unlocks)." },
+              left:  { id: "s1_lt_left",  effect: "10% Mit + AoE +200p",   name: "Plenary Indulgence",  tag: "60s", role: "mit", lv: 70, hint: "10s party mit + buffs Rapture", tip: "Grants 10% party damage reduction for 10s AND adds +200 bonus cure potency to Afflatus Rapture, Medica III/II, Medica, or Cure III!" },
+              right: { id: "s1_lt_right", effect: "Instant Next Spell",    name: "Swiftcast",           tag: "40s", role: "util", lv: 18, hint: "Hold for instant 0-MP Raise", tip: "40s recast at Lv. 94+ (60s below Lv. 94). Keep ready for instant Raises in trials/raids, or use for an instant Holy III opener.", syncRules: [{ max: 93, warn: "60s CD (<Lv.94)" }] },
+              down:  { id: "s1_lt_down",  effect: "Focus <2> / <t>",       name: "Re-Focus Macro",      tag: "Macro #1", role: "util", lv: 1, hint: "1-tap Tank re-focus post-zone", tip: "Tap once after stepping out of any duty teleporter with nothing selected to re-focus Party Member <2> (Tank), or target any Boss/Ally first to focus them." },
+              y:     { id: "s1_lt_y",     effect: "15y Forward Dash",      name: "Aetherial Shift",     tag: "60s", role: "util", lv: 40, hint: "Zoom ahead (unlocked Lv.40!)", tip: "Dashes 15 yalms straight ahead in the direction your character faces. Great for sliding out of wide boss AoEs or keeping pace with tanks." },
+              x:     { id: "s1_lt_x",     effect: "Instant Lily AoE Heal", name: "Afflatus Rapture",    tag: "1 Lily", role: "heal", lv: 76, hint: "0-MP 400p 20y → feeds Blood", tip: "Primary 0-MP, instant-cast 20y party heal! Every cast builds 1/3 of your Blood Lily (Afflatus Misery), making it DPS-neutral." },
+              b:     { id: "s1_lt_b",     effect: "AoE Dmg + 7s Stun",     name: "Holy III",            tag: "1.5s GCD", role: "dps", lv: 45, hint: "Locks trash pack • 1s weave gap", tip: "WHM's best dungeon mitigation! 3 casts stun an entire trash pack for ~7s total, and the 1.5s cast leaves 1.0s to weave Assize/Asylum.", syncRules: [{ max: 81, name: "Holy" }] },
+              a:     { id: "s1_lt_a",     effect: "AoE Dmg + Heal + MP",   name: "Assize",              tag: "40s", role: "dps", lv: 56, hint: "400p dmg/heal + 5% MP on CD", tip: "Weave every 40s on cooldown! Simultaneously hits enemies (20y), heals allies (400p), and restores 500 MP." }
             }
           },
           right: {
-            trigger: "HOLD RT",
-            summary: "Set 1 Right: Core ST Casts & Lily Sustain",
+            deckTag: "SET 1 R",
+            triggerShort: "RT",
+            triggerFull: "HOLD RT",
+            rightHead: "Core ST\n& Lilies",
             tone: "rt",
             slots: {
-              up:    { id: "s1_rt_up",    name: "Cure III",            tag: "2s Stack GCD", role: "heal", lv: 40, hint: "600p tight 10y stack burst heal (1500 MP)", tip: "Heals target ally (or yourself) and everyone tightly stacked within 10 yalms for 600p (800p w/ Plenary). Pair with Thin Air (LT→RT + Y) for multi-hit stack markers." },
-              left:  { id: "s1_rt_left",  name: "Divine Benison",      tag: "30s ×2 Shield", role: "mit", lv: 66, hint: "500p instant ST shield • toss on Tank CD", tip: "Free 15s single-target barrier (2 charges at Lv. 88+, 1 charge Lv. 66–87). Click R3 → tap L4/← on cooldown during pulls and tankbusters.", syncRules: [{ max: 87, warn: "1 charge only (<Lv.88)" }] },
-              right: { id: "s1_rt_right", name: "Lucid Dreaming",      tag: "60s +MP", role: "util", lv: 14, hint: "21s MP regen • weave below ~7,800 MP", tip: "Tap R4/→ inside any Glare III or Dia weave window as soon as your MP drops below ~7,800 so your MP pool stays effortlessly full." },
-              down:  { id: "s1_rt_down",  name: "Cure II",             tag: "2s 800p GCD", role: "heal", lv: 30, hint: "Emergency ST hardcast (last resort at 100)", tip: "At Lv. 30–51, this is your main tank heal. At Lv. 80–100, touch Cure II ONLY if Lilies, Tetragrammaton, Divine Benison, Aquaveil, and Benediction are all spent." },
-              y:     { id: "s1_rt_y",     name: "Afflatus Misery",     tag: "Instant 1400p", role: "dps", lv: 74, hint: "Blood Lily cleave nuke (= 4× Glare III!)", tip: "Blooms after spending 3 Blue Lilies (Solace/Rapture). Instant 1,400p hit with AoE splash—refunds the damage of all 3 Lily GCDs while giving full movement and double-weave room!" },
-              x:     { id: "s1_rt_x",     name: "Afflatus Solace",     tag: "0 MP • 1 Lily", role: "heal", lv: 52, hint: "Instant 800p ST heal • feeds Blood Lily", tip: "Zero-MP instant 800p single-target heal. Reach for Solace BEFORE Tetragrammaton or Cure II so your Lily gauge never caps at 3/3.", syncRules: [{ max: 73, warn: "Heal only (No Misery refund <74)" }] },
-              b:     { id: "s1_rt_b",     name: "Glare III",           tag: "1.5s Filler", role: "dps", lv: 1, hint: "Main ST attack • 1.0s free move/weave gap", tip: "Your default button whenever nobody is in immediate lethal danger. Every 1.5s cast leaves 1.0+ second to walk out of mechanics or weave 1 oGCD cleanly.", syncRules: [{ max: 17, name: "Stone" }, { max: 53, name: "Stone II" }, { max: 63, name: "Stone III" }, { max: 71, name: "Stone IV" }, { max: 81, name: "Glare" }] },
-              a:     { id: "s1_rt_a",     name: "Dia",                 tag: "Instant DoT", role: "dps", lv: 4, hint: "30s ST DoT • refresh at <3s & while moving", tip: "Keep active on bosses (refresh under 3s remaining) and tag 2–3 dungeon mobs while sprinting alongside the tank.", syncRules: [{ max: 45, name: "Aero" }, { max: 71, name: "Aero II" }] }
+              up:    { id: "s1_rt_up",    effect: "Tight 10y Stack Heal",  name: "Cure III",            tag: "2s GCD", role: "heal", lv: 40, hint: "600p stack burst (pair Thin Air)", tip: "Heals target ally (or self) and everyone tightly stacked within 10y for 600p (800p w/ Plenary). Pair with Thin Air (LT→RT + Y)." },
+              left:  { id: "s1_rt_left",  effect: "Instant ST Shield",     name: "Divine Benison",      tag: "30s ×2", role: "mit", lv: 66, hint: "500p barrier • R3 onto Tank CD", tip: "Free 15s single-target barrier (2 charges at Lv. 88+, 1 charge Lv. 66–87). Click R3 → tap L4/← on cooldown during pulls and tankbusters.", syncRules: [{ max: 87, warn: "1 chg (<Lv.88)" }] },
+              right: { id: "s1_rt_right", effect: "Restore MP Over Time",  name: "Lucid Dreaming",      tag: "60s", role: "util", lv: 14, hint: "Tap R4 whenever MP < 7,800", tip: "Weave inside any Glare III or Dia window as soon as MP dips below ~7,800 so you never run dry." },
+              down:  { id: "s1_rt_down",  effect: "Backup ST Heal Cast",   name: "Cure II",             tag: "2s GCD", role: "heal", lv: 30, hint: "800p fallback when instants dry", tip: "Main tank heal at Lv. 30–51; at Lv. 80–100, touch Cure II ONLY if Lilies, Tetra, Benison, Aquaveil, and Benediction are all spent." },
+              y:     { id: "s1_rt_y",     effect: "Blood Lily AoE Nuke",   name: "Afflatus Misery",     tag: "1400p", role: "dps", lv: 74, hint: "Instant cleave (= 4× Glare III)", tip: "Blooms after spending 3 Blue Lilies. Instant 1,400p nuke with AoE splash—refunds all 3 Lily GCDs while giving free movement!" },
+              x:     { id: "s1_rt_x",     effect: "Instant Lily ST Heal",  name: "Afflatus Solace",     tag: "1 Lily", role: "heal", lv: 52, hint: "0-MP 800p heal → feeds Blood", tip: "Zero-MP instant 800p single-target heal. Spend Solace BEFORE Tetra or Cure II so your Lily gauge never caps at 3/3.", syncRules: [{ max: 73, warn: "No Misery <Lv.74" }] },
+              b:     { id: "s1_rt_b",     effect: "Main ST Attack",        name: "Glare III",           tag: "1.5s GCD", role: "dps", lv: 1, hint: "Spam filler • 1.0s move/weave", tip: "Default button whenever nobody is in lethal danger. Every 1.5s cast leaves 1.0+ second to slidecast out of AoEs or weave 1 oGCD.", syncRules: [{ max: 17, name: "Stone" }, { max: 53, name: "Stone II" }, { max: 63, name: "Stone III" }, { max: 71, name: "Stone IV" }, { max: 81, name: "Glare" }] },
+              a:     { id: "s1_rt_a",     effect: "Instant 30s ST DoT",    name: "Dia",                 tag: "Instant", role: "dps", lv: 4, hint: "Refresh <3s & tag on the run", tip: "Keep active on bosses (refresh under 3s) and dot 2–3 trash mobs while sprinting alongside the tank.", syncRules: [{ max: 45, name: "Aero" }, { max: 71, name: "Aero II" }] }
             }
           }
         }
@@ -813,12 +856,12 @@
       SGE: {
         code: "SGE",
         label: "SGE (Sage)",
-        defaultInspectNote: "Remember on synced load-in: re-apply Kardia (RT→LT + ↓), and note Kerachole has NO Regen below Lv. 78!",
+        defaultInspectNote: "Synced Roulette Check: Re-apply Kardia (RT→LT + ↓) on zone-in, and note Kerachole has NO Regen below Lv. 78!",
         chords: [
           {
             id: "sge-shields",
             label: "Eukrasia Shields & DoTs",
-            note: "Tap RT + A (Eukrasia), then: RT + B (ST DoT), LT + B (AoE DoT Lv.82+), RT→LT + X (ST Shield), or LT→RT + X (Party Shield).",
+            note: "Tap RT+A (Eukrasia), then: RT+B (ST DoT), LT+B (AoE DoT Lv.82+), RT→LT+X (ST Shield), or LT→RT+X (Party Shield).",
             steps: ["sge_s1_rt_a", "sge_s1_rt_b", "sge_s2_rt_x", "sge_s2_lt_x"]
           },
           {
@@ -830,75 +873,79 @@
           {
             id: "sge-pneuma",
             label: "900p Zoe → Pneuma",
-            note: "Zoe (+50% next healing Spell) buffs Pneuma from 600p to a 900p party burst heal while cleaving enemies in a line!",
+            note: "Zoe (+50% next healing Spell) boosts Pneuma from 600p to a 900p party burst heal + line cleave!",
             steps: ["sge_s1_lt_up", "sge_s2_lt_b"]
           }
         ],
         set2: {
-          title: "Set 2 — Top HUD Row (WXHB Visual Mirror)",
-          subtitle: "Raid Shields, Resurrect, Burst & Haima Panic",
           left: {
-            trigger: "HOLD LT → +RT",
-            summary: "Set 2 Left: Raid Shields, Pneuma & Res",
+            deckTag: "WXHB L",
+            triggerShort: "LT→RT",
+            triggerFull: "HOLD LT → +RT",
+            rightHead: "Raid\nShields",
             tone: "lt",
             slots: {
-              up:    { id: "sge_s2_lt_up",    name: "Egeiro",         tag: "8s • 2400 MP", role: "util", lv: 12, hint: "Resurrect • chain LT+→, then spend Gall", tip: "Hold LT: tap → (Swiftcast), squeeze RT, tap ↑ (Egeiro). Spend 1 Addersgall right after to refund 700 MP." },
-              left:  { id: "sge_s2_lt_left",  name: "Holos",          tag: "120s Mit+Shld", role: "mit", lv: 76, hint: "300p party heal + 300p shield + 10% mit", tip: "Triple-value 120s button: instant 300p party heal, 300p 30s barrier, AND 10% party damage reduction for 20s." },
-              right: { id: "sge_s2_lt_right", name: "Surecast",       tag: "120s KB Imm", role: "mit", lv: 44, hint: "6s knockback immunity + cast lock", tip: "Prevents knockbacks and draw-ins for 6s." },
-              down:  { id: "sge_s2_lt_down",  name: "Limit Break",    tag: "Raid LB3", role: "util", lv: 1, hint: "3 bars = full-party 100% resurrect", tip: "Healer LB3 resurrects the whole 8-man team within 30y without Weakness." },
-              y:     { id: "sge_s2_lt_y",     name: "Philosophia",    tag: "180s Party Kardia", role: "heal", lv: 100, hint: "+20% heal magic + 20s party Eudaimonia", tip: "Boosts your GCD healing/shields by 20% and makes every spell you cast heal the ENTIRE party for 150p for 20s!" },
-              x:     { id: "sge_s2_lt_x",     name: "Prognosis",      chain: "RT+A → Euk. Prognosis II", tag: "Party Shield", role: "mit", lv: 10, hint: "Tap RT+A first for instant 360% AoE shield", tip: "Tap Eukrasia (RT+A) then LT→RT+X before lethal raidwides or downtime; breaking your own shield grants 1 Addersting (Lv. 66+).", syncRules: [{ max: 29, warn: "Raw 2s heal only (No Eukrasia <30)" }, { max: 95, chain: "RT+A → Euk. Prognosis" }] },
-              b:     { id: "sge_s2_lt_b",     name: "Pneuma",         tag: "120s 1.5s Spell", role: "heal", lv: 90, hint: "Line cleave + 600p party heal (900p w/ Zoe!)", tip: "Requires a targetable enemy! Heals all allies within 20y around YOU for 600p (900p when paired with Zoe on LT+↑) and procs Kardia." },
-              a:     { id: "sge_s2_lt_a",     name: "Panhaima",       tag: "120s 5×200p", role: "mit", lv: 80, hint: "5-stack multi-hit party barrier + end heal", tip: "Deletes multi-hit stack markers, Akh Morns, raidwide bleeds, and Pull 2 tank autos. Unused stacks convert into a party heal after 15s." }
+              up:    { id: "sge_s2_lt_up",    effect: "Resurrect Ally",        name: "Egeiro",         tag: "2400 MP", role: "util", lv: 12, hint: "Chain LT+→ Swift, then spend Gall", tip: "Hold LT: tap → (Swiftcast), squeeze RT, tap ↑ (Egeiro). Spend 1 Addersgall right after to refund 700 MP." },
+              left:  { id: "sge_s2_lt_left",  effect: "Heal + Shield + 10% Mit", name: "Holos",        tag: "120s", role: "mit", lv: 76, hint: "300p party heal + 300p barrier", tip: "Triple-value 120s oGCD: instant 300p party heal, 300p 30s barrier, AND 10% party damage reduction for 20s." },
+              right: { id: "sge_s2_lt_right", effect: "Anti-Knockback",        name: "Surecast",       tag: "120s", role: "mit", lv: 44, hint: "6s KB immune + cast lock", tip: "Prevents knockbacks and draw-ins for 6s." },
+              down:  { id: "sge_s2_lt_down",  effect: "Full Raid Res LB3",     name: "Limit Break",    tag: "LB3", role: "util", lv: 1, hint: "3 bars = 8-man 100% revive", tip: "Healer LB3 resurrects the whole 8-man team within 30y without Weakness." },
+              y:     { id: "sge_s2_lt_y",     effect: "Party-Wide Kardia",     name: "Philosophia",    tag: "180s", role: "heal", lv: 100, hint: "+20% heals + 150p/spell to all", tip: "Boosts your GCD healing/shields by 20% and makes every spell you cast heal the ENTIRE party for 150p for 20s!" },
+              x:     { id: "sge_s2_lt_x",     effect: "Instant Party Shield",  name: "Prognosis",      chain: "RT+A → Euk. II", tag: "Shield", role: "mit", lv: 10, hint: "Tap RT+A first for 360% barrier", tip: "Tap Eukrasia (RT+A) then LT→RT+X before lethal raidwides or downtime; breaking self-shield grants 1 Addersting.", syncRules: [{ max: 29, effect: "Raw AoE Heal Cast", chain: "", warn: "No Shield <30" }, { max: 95, chain: "RT+A → Euk." }] },
+              b:     { id: "sge_s2_lt_b",     effect: "Line Nuke + Big AoE Heal", name: "Pneuma",      tag: "120s Spell", role: "heal", lv: 90, hint: "600p party heal (900p w/ Zoe!)", tip: "Requires an enemy target! Heals all allies within 20y around YOU for 600p (900p when paired with Zoe on LT+↑) and procs Kardia." },
+              a:     { id: "sge_s2_lt_a",     effect: "5-Hit Party Barrier",   name: "Panhaima",       tag: "120s", role: "mit", lv: 80, hint: "5×200p multi-hit stacks + heal", tip: "Deletes multi-hit stack markers, raidwide bleeds, and Pull 2 tank autos. Unused stacks convert into a party heal after 15s." }
             }
           },
           right: {
-            trigger: "HOLD RT → +LT",
-            summary: "Set 2 Right: Burst, Movement & Haima",
+            deckTag: "WXHB R",
+            triggerShort: "RT→LT",
+            triggerFull: "HOLD RT → +LT",
+            rightHead: "Burst &\nHaima",
             tone: "rt",
             slots: {
-              up:    { id: "sge_s2_rt_up",    name: "Rescue",         tag: "120s Pull", role: "util", lv: 48, hint: "Pull ally to your side (or slot Pepsis)", tip: "Pulls a party member out of danger (swap Pepsis here if you prefer shield-to-heal conversion)." },
-              left:  { id: "sge_s2_rt_left",  name: "Haima",          tag: "120s 5×300p", role: "mit", lv: 70, hint: "5-stack tank barrier • press EARLY in pull", tip: "Use at the START of a wall-to-wall pull or multi-hit tankbuster—not at 10% HP! Absorbs 5×300p hits over 15s and heals 150p per leftover stack." },
-              right: { id: "sge_s2_rt_right", name: "Esuna",          tag: "Instant GCD", role: "util", lv: 10, hint: "Cleanse debuffs w/ white top bar", tip: "Instant cleanse for removable debuffs (white bar at top of icon)." },
-              down:  { id: "sge_s2_rt_down",  name: "Kardia",         tag: "Tank Partner", role: "heal", lv: 4, hint: "Bind to Tank (<2>) • RE-APPLY ON SYNC!", tip: "Every Dosis, Euk. Dosis, Dyskrasia, Phlegma, Toxikon, and Pneuma heals your Kardia partner for 170p. Level sync strips Kardia—always check on zone-in!" },
-              y:     { id: "sge_s2_rt_y",     name: "Krasis",         tag: "60s +20% Rcv", role: "heal", lv: 86, hint: "+20% healing received on target (10s)", tip: "Weave on your tank before Haima, Taurochole, Physis II, or Zoe + Eukrasian Diagnosis for massive shields and HoTs." },
-              x:     { id: "sge_s2_rt_x",     name: "Diagnosis",      chain: "RT+A → Euk. Diagnosis", tag: "ST Shield", role: "mit", lv: 2, hint: "Tap RT+A first for instant tank shield", tip: "Cast Eukrasia (RT+A) → RT→LT+X on the tank pre-pull and while running between packs; when broken, banks 1 Addersting for Toxikon II.", syncRules: [{ max: 29, warn: "Raw 1.5s heal only (No Eukrasia <30)" }] },
-              b:     { id: "sge_s2_rt_b",     name: "Psyche",         tag: "60s 690p oGCD", role: "dps", lv: 92, hint: "690p AoE burst oGCD • weave on CD", tip: "Free off-GCD 690p cleave ability every 60s (weave on bosses and trash alike; note abilities do not proc Kardia)." },
-              a:     { id: "sge_s2_rt_a",     name: "Toxikon II",     tag: "Instant • 1 Sting", role: "dps", lv: 66, hint: "380p AoE movement GCD + Kardia proc", tip: "Spends 1 Addersting (earned when Euk. Diagnosis or self Euk. Prognosis breaks) for a 25y instant movement & double-weave GCD.", syncRules: [{ max: 81, name: "Toxikon" }] }
+              up:    { id: "sge_s2_rt_up",    effect: "Pull Ally to You",      name: "Rescue",         tag: "120s", role: "util", lv: 48, hint: "Combat yank (or slot Pepsis)", tip: "Pulls a party member out of danger (swap Pepsis here if you prefer shield-to-heal conversion)." },
+              left:  { id: "sge_s2_rt_left",  effect: "5-Hit Tank Barrier",    name: "Haima",          tag: "120s", role: "mit", lv: 70, hint: "5×300p • drop EARLY on Pull 1", tip: "Use at the START of a wall-to-wall pull or multi-hit tankbuster—not at 10% HP! Absorbs 5×300p hits over 15s." },
+              right: { id: "sge_s2_rt_right", effect: "Cleanse Debuff",        name: "Esuna",          tag: "Instant", role: "util", lv: 10, hint: "White-bar debuffs", tip: "Instant cleanse for removable debuffs (white bar at top of icon)." },
+              down:  { id: "sge_s2_rt_down",  effect: "Bind Tank Partner",     name: "Kardia",         tag: "Partner", role: "heal", lv: 4, hint: "Attacks heal <2> • CHECK SYNC!", tip: "Every attack spell heals your Kardia partner for 170p. Level sync strips Kardia—always re-apply at the starting gate!" },
+              y:     { id: "sge_s2_rt_y",     effect: "+20% Heal Received",    name: "Krasis",         tag: "60s", role: "heal", lv: 86, hint: "10s ST buff • boosts shields/HoTs", tip: "Weave on your tank before Haima, Taurochole, Physis II, or Zoe + Eukrasian Diagnosis." },
+              x:     { id: "sge_s2_rt_x",     effect: "Instant Tank Shield",   name: "Diagnosis",      chain: "RT+A → Euk.", tag: "Shield", role: "mit", lv: 2, hint: "RT+A first • break = +1 Sting", tip: "Cast Eukrasia (RT+A) → RT→LT+X on the tank pre-pull and while running; broken shield grants 1 Addersting for Toxikon II.", syncRules: [{ max: 29, effect: "Raw ST Heal Cast", chain: "", warn: "No Shield <30" }] },
+              b:     { id: "sge_s2_rt_b",     effect: "690p AoE Burst oGCD",   name: "Psyche",         tag: "60s", role: "dps", lv: 92, hint: "Weave on CD (ST & trash)", tip: "Free off-GCD 690p cleave ability every 60s on bosses and trash alike." },
+              a:     { id: "sge_s2_rt_a",     effect: "Instant Move Cleave",   name: "Toxikon II",     tag: "1 Sting", role: "dps", lv: 66, hint: "380p AoE GCD + Kardia heal", tip: "Spends 1 Addersting (from broken Euk. Diagnosis / self Prognosis) for a 25y instant movement & double-weave GCD.", syncRules: [{ max: 81, name: "Toxikon" }] }
             }
           }
         },
         set1: {
-          title: "Set 1 — Bottom HUD Row (Primary XHB)",
-          subtitle: "Instant Eukrasia combos, Addersgall & Kardia engine",
           left: {
-            trigger: "HOLD LT",
-            summary: "Set 1 Left: AoE, Dash & Party Addersgall",
+            deckTag: "SET 1 L",
+            triggerShort: "LT",
+            triggerFull: "HOLD LT",
+            rightHead: "AoE &\nParty Gall",
             tone: "lt",
             slots: {
-              up:    { id: "sge_s1_lt_up",    name: "Zoe",            tag: "90s +50% Spell", role: "heal", lv: 56, hint: "+50% next healing SPELL (Pneuma / Shield)", tip: "Buffs GCD healing Spells ONLY (Pneuma = 900p, Euk. Prognosis II, Euk. Diagnosis)—does NOT affect Addersgall abilities!", syncRules: [{ max: 87, warn: "120s cooldown (<Lv.88)" }] },
-              left:  { id: "sge_s1_lt_left",  name: "Kerachole",      tag: "30s • 1 Gall", role: "mit", lv: 50, hint: "10% party mit + 500p HoT (78+) + 7% MP", tip: "SGE's bread-and-butter 30s party mitigation + 500p Regen + 700 MP refund. Does NOT stack its 10% mit with Taurochole—stagger them 15s apart!", syncRules: [{ max: 77, warn: "⚠ 10% Mit ONLY — NO REGEN <Lv.78!" }] },
-              right: { id: "sge_s1_lt_right", name: "Swiftcast",      tag: "40s Instant", role: "util", lv: 18, hint: "Instant spell prep • hold for Egeiro", tip: "Save for instant Egeiro resurrects (60s CD below Lv. 94)." },
-              down:  { id: "sge_s1_lt_down",  name: "Re-Focus (<2> / <t>)", tag: "Macro #1", role: "util", lv: 1, hint: "Untargeted = focus <2>; targeted = focus <t>", tip: "1-tap Focus Target recovery onto Party Slot <2> after dungeon teleporters." },
-              y:     { id: "sge_s1_lt_y",     name: "Icarus",         tag: "45s 25y Dash", role: "util", lv: 40, hint: "Zoom 25y to target ally or enemy", tip: "Click an ally standing in a safe spot (or R3 onto Tank) and press LT+Y to fly straight to them!" },
-              x:     { id: "sge_s1_lt_x",     name: "Ixochole",       tag: "30s • 1 Gall", role: "heal", lv: 52, hint: "Instant 400p party heal + 7% MP", tip: "Pure instant party HP burst + 700 MP every 30s. Pair after Kerachole or Physis II." },
-              b:     { id: "sge_s1_lt_b",     name: "Dyskrasia II",   chain: "RT+A → Euk. Dyskrasia", tag: "Instant AoE", role: "dps", lv: 46, hint: "360° instant AoE + Kardia; RT+A = AoE DoT", tip: "Zero cast time—move continuously around trash cones while spamming LT+B! At Lv. 82+, tap RT+A → LT+B once per 30s for AoE DoT.", syncRules: [{ max: 81, name: "Dyskrasia", chain: "", warn: "No AoE DoT (<Lv.82)" }] },
-              a:     { id: "sge_s1_lt_a",     name: "Physis II",      tag: "60s HoT+Buff", role: "heal", lv: 20, hint: "650p party Regen + +10% heal buff", tip: "Free 60s AoE Regen that also amplifies all incoming heals and shields by +10% (Lv. 60+).", syncRules: [{ max: 59, name: "Physis", warn: "HoT only (No +10% buff <60)" }] }
+              up:    { id: "sge_s1_lt_up",    effect: "+50% Next Heal Spell",  name: "Zoe",            tag: "90s", role: "heal", lv: 56, hint: "Buffs Pneuma (900p!) or Shields", tip: "Buffs GCD healing Spells ONLY (Pneuma = 900p, Euk. Prognosis II, Euk. Diagnosis)—does NOT affect Addersgall abilities!", syncRules: [{ max: 87, warn: "120s CD (<Lv.88)" }] },
+              left:  { id: "sge_s1_lt_left",  effect: "10% Party Mit + Regen", name: "Kerachole",      tag: "30s • Gall", role: "mit", lv: 50, hint: "500p HoT (78+) + +700 MP", tip: "SGE's #1 button at Lv. 78+: 15s 10% mit + 500p Regen + 700 MP. Does NOT stack its 10% mit with Taurochole—stagger 15s apart!", syncRules: [{ max: 77, effect: "10% Mit Only (No HoT!)", warn: "⚠ NO REGEN <Lv.78" }] },
+              right: { id: "sge_s1_lt_right", effect: "Instant Next Spell",    name: "Swiftcast",      tag: "40s", role: "util", lv: 18, hint: "Hold for Egeiro resurrect", tip: "Save for instant Egeiro resurrects (60s CD below Lv. 94)." },
+              down:  { id: "sge_s1_lt_down",  effect: "Focus <2> / <t>",       name: "Re-Focus Macro", tag: "Macro #1", role: "util", lv: 1, hint: "1-tap Tank re-focus post-zone", tip: "1-tap Focus Target recovery onto Party Slot <2> after dungeon teleporters." },
+              y:     { id: "sge_s1_lt_y",     effect: "25y Dash to Target",    name: "Icarus",         tag: "45s", role: "util", lv: 40, hint: "Fly to safe ally or enemy", tip: "Target an ally standing in a safe spot (or R3 onto Tank) and press LT+Y to zoom 25y straight to them!" },
+              x:     { id: "sge_s1_lt_x",     effect: "Instant Party Heal",    name: "Ixochole",       tag: "30s • Gall", role: "heal", lv: 52, hint: "400p AoE oGCD + +700 MP", tip: "Pure instant 20y party HP burst + 700 MP every 30s." },
+              b:     { id: "sge_s1_lt_b",     effect: "Instant 360° AoE",      name: "Dyskrasia II",   chain: "RT+A → DoT", tag: "Instant", role: "dps", lv: 46, hint: "Run-and-gun AoE + Kardia heal", tip: "Zero cast time—move freely while spamming LT+B! At Lv. 82+, tap RT+A → LT+B once per 30s for AoE DoT.", syncRules: [{ max: 81, name: "Dyskrasia", chain: "", warn: "No AoE DoT <82" }] },
+              a:     { id: "sge_s1_lt_a",     effect: "Party Regen + +10% Rcv", name: "Physis II",     tag: "60s", role: "heal", lv: 20, hint: "650p HoT + boosts all heals", tip: "Free 60s AoE Regen that also amplifies all incoming heals and shields by +10% (Lv. 60+).", syncRules: [{ max: 59, effect: "Party Regen oGCD", name: "Physis", warn: "No +10% <60" }] }
             }
           },
           right: {
-            trigger: "HOLD RT",
-            summary: "Set 1 Right: Dosis, Eukrasia & ST Gall",
+            deckTag: "SET 1 R",
+            triggerShort: "RT",
+            triggerFull: "HOLD RT",
+            rightHead: "Dosis &\nST Gall",
             tone: "rt",
             slots: {
-              up:    { id: "sge_s1_rt_up",    name: "Soteria",        tag: "60s Kardia +70%", role: "heal", lv: 35, hint: "+70% Kardia healing for next 4 attacks", tip: "Free 60s tank-sustain boost while you keep attacking (90s CD below Lv. 94)." },
-              left:  { id: "sge_s1_rt_left",  name: "Taurochole",     tag: "45s • 1 Gall", role: "mit", lv: 62, hint: "700p ST heal + 10% mit + 7% MP", tip: "Massive 700p single-target heal + 15s 10% mitigation + 700 MP. Use right after Kerachole's 15s mit expires so the tank stays mitigated for 30s straight!" },
-              right: { id: "sge_s1_rt_right", name: "Lucid Dreaming", tag: "60s +MP", role: "util", lv: 14, hint: "MP regen • weave below ~7,800 MP", tip: "Combine with steady Addersgall spending for infinite MP." },
-              down:  { id: "sge_s1_rt_down",  name: "Rhizomata",      tag: "90s +1 Gall", role: "util", lv: 74, hint: "Grant 1 free Addersgall stack", tip: "Press on cooldown whenever you have 2 or fewer Addersgall stacks (worth a heal + 700 MP)." },
-              y:     { id: "sge_s1_rt_y",     name: "Phlegma III",    tag: "40s ×2 (6y!)", role: "dps", lv: 26, hint: "690p instant cleave + Kardia (melee 6y!)", tip: "6-yalm melee range! Step close to the boss/pack to dump charges inside raid buffs or for movement.", syncRules: [{ max: 71, name: "Phlegma" }, { max: 81, name: "Phlegma II" }] },
-              x:     { id: "sge_s1_rt_x",     name: "Druochole",      tag: "1s • 1 Gall", role: "heal", lv: 45, hint: "600p instant ST heal + 7% MP (no CD)", tip: "Spammable 600p single-target Addersgall spot-heal when Taurochole is on cooldown (especially vital below Lv. 62)." },
-              b:     { id: "sge_s1_rt_b",     name: "Dosis III",      chain: "RT+A → Euk. Dosis III", tag: "1.5s + Kardia", role: "dps", lv: 1, hint: "ST spam + 170p Kardia heal; RT+A = ST DoT", tip: "Every cast heals your Kardia partner for 170p and leaves 1.0s to slidecast/weave. Tap RT+A → RT+B every 30s to maintain ST DoT.", syncRules: [{ max: 29, name: "Dosis", chain: "", warn: "No DoT (<Lv.30)" }, { max: 71, name: "Dosis", chain: "RT+A → Euk. Dosis" }, { max: 81, name: "Dosis II", chain: "RT+A → Euk. Dosis II" }] },
-              a:     { id: "sge_s1_rt_a",     name: "Eukrasia",       tag: "Instant Augment", role: "util", lv: 30, hint: "1s toggle → upgrades B (DoTs) & X (Shields)", tip: "100% Face-button combos: RT+A → RT+B (ST DoT), RT+A → LT+B (AoE DoT), RT+A → RT→LT+X (ST Shield), RT+A → LT→RT+X (Party Shield)." }
+              up:    { id: "sge_s1_rt_up",    effect: "+70% Kardia Boost",     name: "Soteria",        tag: "60s", role: "heal", lv: 35, hint: "Buffs next 4 attack heals", tip: "Free 60s tank-sustain boost while you keep attacking (90s CD below Lv. 94)." },
+              left:  { id: "sge_s1_rt_left",  effect: "Big ST Heal + 10% Mit", name: "Taurochole",     tag: "45s • Gall", role: "mit", lv: 62, hint: "700p + 15s mit + +700 MP", tip: "700p single-target heal + 15s 10% mitigation + 700 MP. Stagger 15s after Kerachole so the tank stays mitigated for 30s!" },
+              right: { id: "sge_s1_rt_right", effect: "Restore MP Over Time",  name: "Lucid Dreaming", tag: "60s", role: "util", lv: 14, hint: "Tap R4 whenever MP < 7,800", tip: "Combine with steady Addersgall spending for effortless MP." },
+              down:  { id: "sge_s1_rt_down",  effect: "+1 Free Addersgall",    name: "Rhizomata",      tag: "90s", role: "util", lv: 74, hint: "Use on CD at ≤2 stacks", tip: "Press on cooldown whenever you have 2 or fewer Addersgall stacks (worth a heal + 700 MP)." },
+              y:     { id: "sge_s1_rt_y",     effect: "Instant Melee Cleave",  name: "Phlegma III",    tag: "40s ×2", role: "dps", lv: 26, hint: "690p + Kardia (6y melee range!)", tip: "6-yalm melee range! Step close to the boss/pack to dump charges inside buffs or for movement.", syncRules: [{ max: 71, name: "Phlegma" }, { max: 81, name: "Phlegma II" }] },
+              x:     { id: "sge_s1_rt_x",     effect: "Instant ST Heal + MP",  name: "Druochole",      tag: "1 Gall", role: "heal", lv: 45, hint: "600p spot-heal (no recast CD)", tip: "Spammable 600p single-target Addersgall heal + 700 MP when Taurochole is on cooldown." },
+              b:     { id: "sge_s1_rt_b",     effect: "Main ST + Kardia Heal", name: "Dosis III",      chain: "RT+A → DoT", tag: "1.5s GCD", role: "dps", lv: 1, hint: "Heals Tank 170p • RT+A = ST DoT", tip: "Every cast heals your Kardia partner for 170p and leaves 1.0s to move/weave. Tap RT+A → RT+B every 30s for ST DoT.", syncRules: [{ max: 29, name: "Dosis", chain: "", warn: "No DoT <30" }, { max: 71, name: "Dosis" }, { max: 81, name: "Dosis II" }] },
+              a:     { id: "sge_s1_rt_a",     effect: "Augment → Shield / DoT", name: "Eukrasia",      tag: "1s Toggle", role: "util", lv: 30, hint: "Next B = DoT • Next X = Shield", tip: "100% Face-button combos: RT+A → RT+B (ST DoT), RT+A → LT+B (AoE DoT), RT+A → RT→LT+X (ST Shield), RT+A → LT→RT+X (Party Shield)." }
             }
           }
         }
@@ -907,7 +954,7 @@
       PLD: {
         code: "PLD",
         label: "PLD (Paladin)",
-        defaultInspectNote: "100% Face-button 60s burst: RT→LT + X (FoF) + Y (Imperator) → A ×4 (Confiteor chain) + Y (Blade of Honor) + X (Goring Blade).",
+        defaultInspectNote: "60s Magic Burst: RT→LT + X (FoF) + Y (Imperator) → A ×4 (Confiteor chain) + Y (Blade of Honor) + X (Goring Blade).",
         chords: [
           {
             id: "pld-burst",
@@ -923,70 +970,74 @@
           }
         ],
         set2: {
-          title: "Set 2 — Top HUD Row (WXHB Visual Mirror)",
-          subtitle: "30s oGCDs, Big Mitigation, 60s Magic Burst & Invuln",
           left: {
-            trigger: "HOLD LT → +RT",
-            summary: "Set 2 Left: 30s oGCDs, Guardian & Pull",
+            deckTag: "WXHB L",
+            triggerShort: "LT→RT",
+            triggerFull: "HOLD LT → +RT",
+            rightHead: "30s &\nBig Mit",
             tone: "lt",
             slots: {
-              up:    { id: "pld_s2_lt_up",    name: "Passage of Arms", tag: "120s Cone Mit", role: "mit", lv: 70, hint: "15% party mit cone behind you", tip: "Flash briefly before massive raidwides (buff lingers ~5s after moving) or hold during downtime transitions." },
-              left:  { id: "pld_s2_lt_left",  name: "Guardian",        tag: "120s 40% Mit", role: "mit", lv: 38, hint: "40% mit (15s) + 1000p shield (Sentinel <92)", tip: "Your heaviest standard defensive cooldown for Pull 1 or major tankbusters.", syncRules: [{ max: 91, name: "Sentinel" }] },
-              right: { id: "pld_s2_lt_right", name: "Arm's Length",    tag: "120s KB + Slow", role: "mit", lv: 32, hint: "KB immune + 20% Slow on trash hitting you!", tip: "Doubles as a prime wall-to-wall dungeon mitigation cooldown—every mob that strikes you gets afflicted with 20% Slow for 15s!" },
-              down:  { id: "pld_s2_lt_down",  name: "Limit Break",     tag: "Tank LB", role: "mit", lv: 1, hint: "Party-wide massive mitigation LB", tip: "Tank LB3 reduces incoming damage by 80% for required trial transitions or emergency saves." },
-              y:     { id: "pld_s2_lt_y",     name: "Intervention",    tag: "50 Oath Ally", role: "mit", lv: 62, hint: "10–20% mit + Regen on target co-tank/ally", tip: "Click R3 onto your co-tank/healer to share 50 Oath mitigation + 1000p HoT." },
-              x:     { id: "pld_s2_lt_x",     name: "Shield Lob",      tag: "20y Pull GCD", role: "dps", lv: 15, hint: "20y ranged pull / disengagement filler", tip: "Tag distant mobs while pulling without breaking combo." },
-              b:     { id: "pld_s2_lt_b",     name: "Expiacion",       tag: "30s Cleave oGCD", role: "dps", lv: 30, hint: "450p cleave oGCD + MP (Spirits Within <86)", tip: "Weave every 30s alongside Circle of Scorn.", syncRules: [{ max: 85, name: "Spirits Within" }] },
-              a:     { id: "pld_s2_lt_a",     name: "Circle of Scorn", tag: "30s AoE DoT", role: "dps", lv: 50, hint: "30s PBAoE DoT oGCD • pair w/ Expiacion", tip: "Weave on cooldown every 30s on bosses and trash packs." }
+              up:    { id: "pld_s2_lt_up",    effect: "15% Party Cone Mit",   name: "Passage of Arms", tag: "120s", role: "mit", lv: 70, hint: "Flash wings before big raidwide", tip: "Flash briefly before massive raidwides (buff lingers ~5s after moving) or hold during downtime transitions." },
+              left:  { id: "pld_s2_lt_left",  effect: "40% Mit + 1000p Shield", name: "Guardian",      tag: "120s", role: "mit", lv: 38, hint: "Heavy Pull 1 / buster defense", tip: "Heaviest standard defensive cooldown for Pull 1 or major tankbusters.", syncRules: [{ max: 91, effect: "30% Heavy Mitigation", name: "Sentinel" }] },
+              right: { id: "pld_s2_lt_right", effect: "KB Imm + Trash Slow",  name: "Arm's Length",    tag: "120s", role: "mit", lv: 32, hint: "20% Slow on mobs hitting you!", tip: "Every trash mob that strikes you gets afflicted with 20% Slow for 15s—huge wall-to-wall mitigation!" },
+              down:  { id: "pld_s2_lt_down",  effect: "Tank Raid Mit LB",     name: "Limit Break",     tag: "Tank LB", role: "mit", lv: 1, hint: "Massive party shield LB", tip: "Tank LB3 reduces incoming damage by 80% for required trial transitions." },
+              y:     { id: "pld_s2_lt_y",     effect: "Ally Mit + Regen",     name: "Intervention",    tag: "50 Oath", role: "mit", lv: 62, hint: "R3 onto Co-Tank / Healer", tip: "Click R3 onto your co-tank/healer to share 10–20% mitigation + 1000p HoT." },
+              x:     { id: "pld_s2_lt_x",     effect: "20y Ranged Pull",      name: "Shield Lob",      tag: "GCD", role: "dps", lv: 15, hint: "Tag distant mobs on pull", tip: "Tag distant mobs while pulling without breaking combo." },
+              b:     { id: "pld_s2_lt_b",     effect: "30s Cleave oGCD + MP", name: "Expiacion",       tag: "30s", role: "dps", lv: 30, hint: "Weave on CD w/ Circle of Scorn", tip: "Weave every 30s alongside Circle of Scorn.", syncRules: [{ max: 85, effect: "30s ST oGCD + MP", name: "Spirits Within" }] },
+              a:     { id: "pld_s2_lt_a",     effect: "30s AoE DoT oGCD",     name: "Circle of Scorn", tag: "30s", role: "dps", lv: 50, hint: "360° bleed • pair w/ Expiacion", tip: "Weave on cooldown every 30s on bosses and trash packs." }
             }
           },
           right: {
-            trigger: "HOLD RT → +LT",
-            summary: "Set 2 Right: 60s Magic Burst, Invuln & Stance",
+            deckTag: "WXHB R",
+            triggerShort: "RT→LT",
+            triggerFull: "HOLD RT → +LT",
+            rightHead: "Magic &\nInvuln",
             tone: "rt",
             slots: {
-              up:    { id: "pld_s2_rt_up",    name: "Low Blow",        tag: "25s 5s Stun", role: "util", lv: 12, hint: "Stun trash mob cone/AoE cast", tip: "Interrupt yellow-telegraph dungeon mobs on a 25s cooldown." },
-              left:  { id: "pld_s2_rt_left",  name: "Hallowed Ground", tag: "420s Invuln", role: "mit", lv: 50, hint: "10s true 0-damage invulnerability", tip: "Zero HP drop, zero healer stress—pop proactively on the biggest wall-to-wall dungeon pull for 10 free seconds of complete immunity!" },
-              right: { id: "pld_s2_rt_right", name: "Interject",       tag: "30s Interrupt", role: "util", lv: 18, hint: "Cancel flashing pulsing enemy castbars", tip: "Interrupts any enemy castbar that flashes red/orange." },
-              down:  { id: "pld_s2_rt_down",  name: "Iron Will",       tag: "Tank Stance", role: "util", lv: 10, hint: "Enmity toggle • check on synced load-in!", tip: "Level sync turns off Tank Stance—always check your buff icon at duty start!" },
-              y:     { id: "pld_s2_rt_y",     name: "Imperator",       chain: "→ Blade of Honor", tag: "60s Magic oGCD", role: "dps", lv: 68, hint: "Unlocks Confiteor ×4 → tap again for Honor", tip: "Weave right after Fight or Flight; transforms into Blade of Honor after Valor.", syncRules: [{ max: 95, name: "Requiescat", chain: "" }] },
-              x:     { id: "pld_s2_rt_x",     name: "Fight or Flight", chain: "→ Goring Blade", tag: "60s +25% Dmg", role: "dps", lv: 2, hint: "20s +25% dmg buff → becomes 700p Goring", tip: "Hit every 60s on cooldown; press again during window for Goring Blade." },
-              b:     { id: "pld_s2_rt_b",     name: "Holy Spirit",     tag: "Divine Might", role: "dps", lv: 64, hint: "Instant 400p + 400p self-heal w/ proc", tip: "Royal Authority grants Divine Might—making Holy Spirit instant-cast with a free 400p self-heal!" },
-              a:     { id: "pld_s2_rt_a",     name: "Confiteor",       chain: "→ Faith → Truth → Valor", tag: "4× Magic GCD", role: "dps", lv: 80, hint: "Press A 4× during Imperator (+1600p heal)", tip: "Each hit cleaves in AoE and heals you for 400p!" }
+              up:    { id: "pld_s2_rt_up",    effect: "5s Trash Stun",        name: "Low Blow",        tag: "25s", role: "util", lv: 12, hint: "Stop yellow mob AoE telegraphs", tip: "Interrupt yellow-telegraph dungeon mobs on a 25s cooldown." },
+              left:  { id: "pld_s2_rt_left",  effect: "10s True Invuln",      name: "Hallowed Ground", tag: "420s", role: "mit", lv: 50, hint: "0 damage taken • great on pulls", tip: "Zero HP drop—pop proactively on the biggest wall-to-wall dungeon pull for 10 free seconds of complete immunity!" },
+              right: { id: "pld_s2_rt_right", effect: "Interrupt Castbar",    name: "Interject",       tag: "30s", role: "util", lv: 18, hint: "Cancel flashing red castbars", tip: "Interrupts any enemy castbar that flashes red/orange." },
+              down:  { id: "pld_s2_rt_down",  effect: "Tank Enmity Stance",   name: "Iron Will",       tag: "Toggle", role: "util", lv: 10, hint: "Verify ON after level sync!", tip: "Level sync strips Tank Stance—always check your buff icon at duty start!" },
+              y:     { id: "pld_s2_rt_y",     effect: "Magic Burst → Honor",  name: "Imperator",       chain: "→ Honor", tag: "60s", role: "dps", lv: 68, hint: "Unlocks Confiteor×4 → tap end", tip: "Weave right after Fight or Flight; transforms into Blade of Honor after Valor.", syncRules: [{ max: 95, name: "Requiescat", chain: "" }] },
+              x:     { id: "pld_s2_rt_x",     effect: "+25% Dmg → Goring",    name: "Fight or Flight", chain: "→ Goring", tag: "60s", role: "dps", lv: 2, hint: "20s burst • tap 2× for 700p hit", tip: "Hit every 60s on cooldown; press again during window for Goring Blade." },
+              b:     { id: "pld_s2_rt_b",     effect: "Instant Magic + Heal", name: "Holy Spirit",     tag: "Might Proc", role: "dps", lv: 64, hint: "Spend Divine Might + 400p heal", tip: "Royal Authority grants Divine Might—making Holy Spirit instant with a 400p self-heal!" },
+              a:     { id: "pld_s2_rt_a",     effect: "4× Magic Nuke + Heal", name: "Confiteor",       chain: "→ Valor ×4", tag: "Burst GCD", role: "dps", lv: 80, hint: "Press A 4× inside Imperator", tip: "Each hit cleaves in AoE and heals you for 400p (1,600p total self-heal)!" }
             }
           }
         },
         set1: {
-          title: "Set 1 — Bottom HUD Row (Primary XHB)",
-          subtitle: "Core Combos, Atonement Chain & Short-CD Mitigation",
           left: {
-            trigger: "HOLD LT",
-            summary: "Set 1 Left: AoE Combo, Dash & Party Mit",
+            deckTag: "SET 1 L",
+            triggerShort: "LT",
+            triggerFull: "HOLD LT",
+            rightHead: "AoE &\nPull Mit",
             tone: "lt",
             slots: {
-              up:    { id: "pld_s1_lt_up",    name: "Divine Veil",     tag: "90s Party Shld", role: "mit", lv: 56, hint: "Instant 10%-HP party barrier + 400p heal", tip: "No spell trigger required anymore—press directly before raidwides!" },
-              left:  { id: "pld_s1_lt_left",  name: "Rampart",         tag: "90s 20% Mit", role: "mit", lv: 8, hint: "20% mit + +15% self-healing received (20s)", tip: "Alternate with Guardian across Pull 1 and Pull 2." },
-              right: { id: "pld_s1_lt_right", name: "Reprisal",        tag: "60s -10% AoE", role: "mit", lv: 22, hint: "Enemies nearby deal 10% less dmg (15s)", tip: "Works on both boss raidwides and entire dungeon trash packs!" },
-              down:  { id: "pld_s1_lt_down",  name: "Re-Focus (<2> / <t>)", tag: "Macro #1", role: "util", lv: 1, hint: "Focus Healer (4-man) or Co-Tank (8-man)", tip: "Tap after teleporters to keep your Healer/Co-Tank ready on R3 for Intervention." },
-              y:     { id: "pld_s1_lt_y",     name: "Intervene",       tag: "30s ×2 Dash", role: "dps", lv: 74, hint: "20y gap closer (2 charges)", tip: "Snap to bosses or weave inside Fight or Flight." },
-              x:     { id: "pld_s1_lt_x",     name: "Holy Circle",     tag: "AoE Might", role: "dps", lv: 72, hint: "Instant PBAoE + 400p self-heal w/ proc", tip: "Spend Divine Might procs from Prominence on Holy Circle during trash pulls!" },
-              b:     { id: "pld_s1_lt_b",     name: "Total Eclipse",   tag: "AoE Step 1", role: "dps", lv: 6, hint: "360° PBAoE starter", tip: "Roll B → A → X (Eclipse → Prominence → Holy Circle) on 3+ mobs." },
-              a:     { id: "pld_s1_lt_a",     name: "Prominence",      tag: "AoE Step 2", role: "dps", lv: 40, hint: "AoE combo 2 + MP + Divine Might", tip: "Grants Divine Might at Lv. 72+ for an instant self-healing Holy Circle." }
+              up:    { id: "pld_s1_lt_up",    effect: "Party Shield + Heal",  name: "Divine Veil",     tag: "90s", role: "mit", lv: 56, hint: "10%-HP raid barrier + 400p", tip: "Instant party shield + 400p heal before raidwides." },
+              left:  { id: "pld_s1_lt_left",  effect: "20% Mit + +15% Heal",  name: "Rampart",         tag: "90s", role: "mit", lv: 8, hint: "20s staple pull mitigation", tip: "Alternate with Guardian across Pull 1 and Pull 2." },
+              right: { id: "pld_s1_lt_right", effect: "-10% Enemy AoE Dmg",   name: "Reprisal",        tag: "60s", role: "mit", lv: 22, hint: "Debuffs trash pack & raidwides", tip: "Works on both boss raidwides and entire dungeon trash packs!" },
+              down:  { id: "pld_s1_lt_down",  effect: "Focus <2> / <t>",      name: "Re-Focus Macro",  tag: "Macro #1", role: "util", lv: 1, hint: "Lock Co-Tank / Healer on <f>", tip: "Tap after teleporters to keep your Healer/Co-Tank ready on R3 for Intervention." },
+              y:     { id: "pld_s1_lt_y",     effect: "20y Gap Closer",       name: "Intervene",       tag: "30s ×2", role: "dps", lv: 74, hint: "2-charge rush to enemy", tip: "Snap to bosses or weave inside Fight or Flight." },
+              x:     { id: "pld_s1_lt_x",     effect: "Instant AoE + Heal",   name: "Holy Circle",     tag: "Might Proc", role: "dps", lv: 72, hint: "Spend Prominence proc + 400p", tip: "Spend Divine Might procs from Prominence on Holy Circle during trash pulls!" },
+              b:     { id: "pld_s1_lt_b",     effect: "360° AoE Step 1",      name: "Total Eclipse",   tag: "GCD", role: "dps", lv: 6, hint: "Roll B → A → X on packs", tip: "Roll B → A → X (Eclipse → Prominence → Holy Circle) on 3+ mobs." },
+              a:     { id: "pld_s1_lt_a",     effect: "360° AoE Step 2",      name: "Prominence",      tag: "GCD", role: "dps", lv: 40, hint: "+MP & grants Divine Might", tip: "Grants Divine Might at Lv. 72+ for an instant self-healing Holy Circle." }
             }
           },
           right: {
-            trigger: "HOLD RT",
-            summary: "Set 1 Right: ST Combo, Atonement & Sheltron",
+            deckTag: "SET 1 R",
+            triggerShort: "RT",
+            triggerFull: "HOLD RT",
+            rightHead: "Core ST\n& Oath",
             tone: "rt",
             slots: {
-              up:    { id: "pld_s1_rt_up",    name: "Bulwark",         tag: "90s 100% Block", role: "mit", lv: 52, hint: "Guarantees block on all hits for 10s", tip: "Pair with Rampart or Reprisal on heavy auto-attack trash pulls." },
-              left:  { id: "pld_s1_rt_left",  name: "Holy Sheltron",   tag: "50 Oath Mit", role: "mit", lv: 35, hint: "15%+15% mit + 1000p HoT • never cap Oath", tip: "Spend 50 Oath freely on pulls and tankbusters so gauge never caps at 100.", syncRules: [{ max: 81, name: "Sheltron" }] },
-              right: { id: "pld_s1_rt_right", name: "Provoke",         tag: "30s 25y Snap", role: "util", lv: 15, hint: "Top enmity + bonus aggro from 25y", tip: "Great for pulling packs beyond Shield Lob's 20y range or tank swaps." },
-              down:  { id: "pld_s1_rt_down",  name: "Clemency",        tag: "1.5s Emergency", role: "heal", lv: 58, hint: "1000p heal (solo survival if healer dies)", tip: "Emergency sustain only when your healer goes down—trust your healer while they're alive!" },
-              y:     { id: "pld_s1_rt_y",     name: "Atonement",       chain: "→ Supplication → Sepulchre", tag: "3× Melee GCD", role: "dps", lv: 76, hint: "Tap Y 3× after Royal Authority", tip: "Restores MP on all 3 hits; keep 1 stack flexible to align into Fight or Flight." },
-              x:     { id: "pld_s1_rt_x",     name: "Royal Authority", tag: "ST Step 3", role: "dps", lv: 26, hint: "Grants Atonement ×3 + Divine Might", tip: "Finishes B → A → X single-target combo.", syncRules: [{ max: 59, name: "Rage of Halone" }] },
-              b:     { id: "pld_s1_rt_b",     name: "Fast Blade",      tag: "ST Step 1", role: "dps", lv: 1, hint: "Single-target combo starter", tip: "Clockwise thumb roll: B → A → X." },
-              a:     { id: "pld_s1_rt_a",     name: "Riot Blade",      tag: "ST Step 2", role: "dps", lv: 4, hint: "Single-target step 2 + MP restore", tip: "Leads into Royal Authority on X." }
+              up:    { id: "pld_s1_rt_up",    effect: "100% Block Mit",       name: "Bulwark",         tag: "90s", role: "mit", lv: 52, hint: "Blocks all hits for 10s", tip: "Pair with Rampart or Reprisal on heavy auto-attack trash pulls." },
+              left:  { id: "pld_s1_rt_left",  effect: "Short Mit + 1000p HoT", name: "Holy Sheltron",  tag: "50 Oath", role: "mit", lv: 35, hint: "15%+15% mit • don't cap Oath", tip: "Spend 50 Oath freely on pulls and tankbusters so gauge never caps at 100.", syncRules: [{ max: 81, name: "Sheltron" }] },
+              right: { id: "pld_s1_rt_right", effect: "25y Aggro Snap",       name: "Provoke",         tag: "30s", role: "util", lv: 15, hint: "Top enmity / long pull", tip: "Great for pulling packs beyond Shield Lob's 20y range or tank swaps." },
+              down:  { id: "pld_s1_rt_down",  effect: "Emergency Heal Cast",  name: "Clemency",        tag: "1.5s GCD", role: "heal", lv: 58, hint: "1000p if healer dies", tip: "Emergency sustain only when your healer goes down!" },
+              y:     { id: "pld_s1_rt_y",     effect: "3× Melee Follow-Up",   name: "Atonement",       chain: "→ Sepulchre", tag: "3× GCD", role: "dps", lv: 76, hint: "Press Y 3× after Royal Auth.", tip: "Restores MP on all 3 hits; keep 1 stack flexible to align into Fight or Flight." },
+              x:     { id: "pld_s1_rt_x",     effect: "ST Combo Step 3",      name: "Royal Authority", tag: "GCD", role: "dps", lv: 26, hint: "Grants Atonement×3 + Might", tip: "Finishes B → A → X single-target combo.", syncRules: [{ max: 59, name: "Rage of Halone" }] },
+              b:     { id: "pld_s1_rt_b",     effect: "ST Combo Step 1",      name: "Fast Blade",      tag: "GCD", role: "dps", lv: 1, hint: "Clockwise roll: B → A → X", tip: "Clockwise thumb roll: B → A → X." },
+              a:     { id: "pld_s1_rt_a",     effect: "ST Combo Step 2",      name: "Riot Blade",      tag: "GCD", role: "dps", lv: 4, hint: "Restores MP → press X", tip: "Leads into Royal Authority on X." }
             }
           }
         }
@@ -995,86 +1046,90 @@
       GNB: {
         code: "GNB",
         label: "GNB (Gunbreaker)",
-        defaultInspectNote: "Mirrors PLD defensives slot-for-slot. Rest thumb on Y to pulse LT for Gnashing Fang ↔ Continuation!",
+        defaultInspectNote: "Mirrors PLD defensives slot-for-slot. Rest thumb on Y and pulse LT for Gnashing Fang ↔ Continuation!",
         chords: [
           {
             id: "gnb-fang",
             label: "Gnashing + Continuation Y-Pulse",
-            note: "Keep thumb on Y: RT→LT+Y (Gnashing Fang) → RT+Y (Rip) → RT→LT+Y (Claw) → RT+Y (Tear) → RT→LT+Y (Talon) → RT+Y (Gouge).",
+            note: "Keep thumb on Y: RT→LT+Y (Gnashing) → RT+Y (Rip) → RT→LT+Y (Claw) → RT+Y (Tear) → RT→LT+Y (Talon) → RT+Y (Gouge).",
             steps: ["gnb_s2_rt_y", "gnb_s1_rt_y"]
           },
           {
             id: "gnb-burst",
             label: "60s No Mercy + Lion Heart",
-            note: "RT→LT+X (No Mercy) + A (Bloodfest +3 Carts) → X (Sonic Break) + LT→RT+Y (Double Down) → Gnashing combo → RT→LT+A ×3 (Reign → Lion Heart).",
+            note: "RT→LT+X (No Mercy) + A (Bloodfest) → X (Sonic Break) + LT→RT+Y (Double Down) → Gnashing combo → RT→LT+A ×3 (Lion Heart).",
             steps: ["gnb_s2_rt_x", "gnb_s2_rt_a", "gnb_s2_lt_y", "gnb_s2_rt_y"]
           }
         ],
         set2: {
-          title: "Set 2 — Top HUD Row (WXHB Visual Mirror)",
-          subtitle: "Double Down, 60s Cartridge Burst, Great Nebula & Superbolide",
           left: {
-            trigger: "HOLD LT → +RT",
-            summary: "Set 2 Left: Double Down, Blasting Zone & Big Mit",
+            deckTag: "WXHB L",
+            triggerShort: "LT→RT",
+            triggerFull: "HOLD LT → +RT",
+            rightHead: "60s &\nBig Mit",
             tone: "lt",
             slots: {
-              up:    { id: "gnb_s2_lt_up",    name: "Shirk",          tag: "120s Enmity", role: "util", lv: 48, hint: "Transfer 25% aggro to co-tank (<2>)", tip: "Snap to co-tank via R3 after a tank swap." },
-              left:  { id: "gnb_s2_lt_left",  name: "Great Nebula",   tag: "120s 40% Mit", role: "mit", lv: 38, hint: "40% mit + +20% max HP & heal (Nebula <92)", tip: "Heavy 120s wall-to-wall / tankbuster mitigation + instant 20% HP buffer.", syncRules: [{ max: 91, name: "Nebula" }] },
-              right: { id: "gnb_s2_lt_right", name: "Arm's Length",   tag: "120s KB + Slow", role: "mit", lv: 32, hint: "KB immune + 20% Slow on trash mobs", tip: "Pair with Camouflage or Reprisal on big dungeon pulls." },
-              down:  { id: "gnb_s2_lt_down",  name: "Limit Break",    tag: "Tank LB", role: "mit", lv: 1, hint: "Party-wide Tank mitigation LB", tip: "Shared Tank LB coordinate across PLD and GNB." },
-              y:     { id: "gnb_s2_lt_y",     name: "Double Down",    tag: "60s • 2 Carts", role: "dps", lv: 90, hint: "1200p 360° AoE nuke inside No Mercy", tip: "Spend 2 Cartridges inside every 60s No Mercy window." },
-              x:     { id: "gnb_s2_lt_x",     name: "Lightning Shot", tag: "20y Pull GCD", role: "dps", lv: 15, hint: "20y ranged pull / disengagement filler", tip: "Tag distant enemies cleanly while pulling." },
-              b:     { id: "gnb_s2_lt_b",     name: "Blasting Zone",  tag: "30s 800p oGCD", role: "dps", lv: 18, hint: "800p ST oGCD • weave every 30s", tip: "Fits cleanly inside every 60s No Mercy window plus once in between.", syncRules: [{ max: 79, name: "Danger Zone" }] },
-              a:     { id: "gnb_s2_lt_a",     name: "Bow Shock",      tag: "60s AoE DoT", role: "dps", lv: 62, hint: "60s PBAoE DoT oGCD inside No Mercy", tip: "Weave inside every No Mercy window on ST and AoE." }
+              up:    { id: "gnb_s2_lt_up",    effect: "Give 25% Aggro",       name: "Shirk",          tag: "120s", role: "util", lv: 48, hint: "R3 Co-Tank after swap", tip: "Snap to co-tank via R3 after a tank swap." },
+              left:  { id: "gnb_s2_lt_left",  effect: "40% Mit + +20% HP",    name: "Great Nebula",   tag: "120s", role: "mit", lv: 38, hint: "Heavy Pull 1 / buster mit", tip: "Heavy 120s wall-to-wall / tankbuster mitigation + instant 20% HP buffer.", syncRules: [{ max: 91, effect: "30% Heavy Mitigation", name: "Nebula" }] },
+              right: { id: "gnb_s2_lt_right", effect: "KB Imm + Trash Slow",  name: "Arm's Length",   tag: "120s", role: "mit", lv: 32, hint: "20% Slow on mobs hitting you", tip: "Pair with Camouflage or Reprisal on big dungeon pulls." },
+              down:  { id: "gnb_s2_lt_down",  effect: "Tank Raid Mit LB",     name: "Limit Break",    tag: "Tank LB", role: "mit", lv: 1, hint: "Party-wide Tank LB", tip: "Shared Tank LB coordinate across PLD and GNB." },
+              y:     { id: "gnb_s2_lt_y",     effect: "1200p 2-Cart AoE Nuke", name: "Double Down",   tag: "60s • 2C", role: "dps", lv: 90, hint: "Fire inside every No Mercy", tip: "Spend 2 Cartridges inside every 60s No Mercy window." },
+              x:     { id: "gnb_s2_lt_x",     effect: "20y Ranged Pull",      name: "Lightning Shot", tag: "GCD", role: "dps", lv: 15, hint: "Tag distant mobs cleanly", tip: "Tag distant enemies cleanly while pulling." },
+              b:     { id: "gnb_s2_lt_b",     effect: "800p ST Burst oGCD",   name: "Blasting Zone",  tag: "30s", role: "dps", lv: 18, hint: "Weave every 30s on CD", tip: "Fits cleanly inside every 60s No Mercy window plus once in between.", syncRules: [{ max: 79, name: "Danger Zone" }] },
+              a:     { id: "gnb_s2_lt_a",     effect: "60s AoE DoT oGCD",     name: "Bow Shock",      tag: "60s", role: "dps", lv: 62, hint: "360° bleed inside No Mercy", tip: "Weave inside every No Mercy window on ST and AoE." }
             }
           },
           right: {
-            trigger: "HOLD RT → +LT",
-            summary: "Set 2 Right: 60s Cartridge Burst & Superbolide",
+            deckTag: "WXHB R",
+            triggerShort: "RT→LT",
+            triggerFull: "HOLD RT → +LT",
+            rightHead: "Cart &\nInvuln",
             tone: "rt",
             slots: {
-              up:    { id: "gnb_s2_rt_up",    name: "Low Blow",       tag: "25s 5s Stun", role: "util", lv: 12, hint: "5s melee stun on trash casts", tip: "Identical coordinate to PLD." },
-              left:  { id: "gnb_s2_rt_left",  name: "Superbolide",    tag: "360s Invuln", role: "mit", lv: 50, hint: "10s invuln (sets HP to 50%) • pair w/ Corundum", tip: "Drops HP to 50% (not 1 HP anymore!) and makes you completely invulnerable for 10s. Follow with Heart of Corundum + Aurora." },
-              right: { id: "gnb_s2_rt_right", name: "Interject",      tag: "30s Interrupt", role: "util", lv: 18, hint: "Interrupt flashing enemy castbars", tip: "Identical coordinate to PLD." },
-              down:  { id: "gnb_s2_rt_down",  name: "Royal Guard",    tag: "Tank Stance", role: "util", lv: 10, hint: "Enmity toggle • check on synced load-in!", tip: "Always verify stance icon on synced roulettes." },
-              y:     { id: "gnb_s2_rt_y",     name: "Gnashing Fang",  chain: "→ Claw → Talon (2 chg)", tag: "30s • 1 Cart", role: "dps", lv: 60, hint: "Pulse LT on Y to weave Continuation", tip: "2 charges in Patch 7.4+! Squeeze LT+Y for GCD, release LT+Y for Continuation oGCD." },
-              x:     { id: "gnb_s2_rt_x",     name: "No Mercy",       chain: "→ Sonic Break", tag: "60s +20% Dmg", role: "dps", lv: 2, hint: "20s +20% dmg → press again for Sonic Break", tip: "Hit every 60s on cooldown; automatically swaps to Sonic Break (Lv. 54+)." },
-              b:     { id: "gnb_s2_rt_b",     name: "Burst Strike",   tag: "1-Cart ST", role: "dps", lv: 30, hint: "ST Cartridge spender → RT+Y Hypervelocity", tip: "Prevents overcapping Cartridges and triggers Hypervelocity on RT+Y (Lv. 86+)." },
-              a:     { id: "gnb_s2_rt_a",     name: "Bloodfest",      chain: "→ Reign → Noble → Lion Heart", tag: "60s +3 Carts", role: "dps", lv: 76, hint: "60s +3 Carts (6 max) → 3-hit Lion Heart", tip: "Now 60s CD with a 6-Cartridge gauge cap! Press A 3× during No Mercy for Reign of Beasts → Noble Blood → Lion Heart." }
+              up:    { id: "gnb_s2_rt_up",    effect: "5s Trash Stun",        name: "Low Blow",       tag: "25s", role: "util", lv: 12, hint: "Stop yellow mob AoE casts", tip: "Identical coordinate to PLD." },
+              left:  { id: "gnb_s2_rt_left",  effect: "10s Invuln (50% HP)",  name: "Superbolide",    tag: "360s", role: "mit", lv: 50, hint: "Follow w/ Corundum + Aurora", tip: "Sets HP to 50% (not 1 HP!) and grants 10s complete immunity. Follow with Heart of Corundum + Aurora." },
+              right: { id: "gnb_s2_rt_right", effect: "Interrupt Castbar",    name: "Interject",      tag: "30s", role: "util", lv: 18, hint: "Cancel flashing red castbars", tip: "Identical coordinate to PLD." },
+              down:  { id: "gnb_s2_rt_down",  effect: "Tank Enmity Stance",   name: "Royal Guard",    tag: "Toggle", role: "util", lv: 10, hint: "Verify ON after level sync!", tip: "Always verify stance icon on synced roulettes." },
+              y:     { id: "gnb_s2_rt_y",     effect: "3-Hit Fang Combo",     name: "Gnashing Fang",  chain: "→ Talon ×2", tag: "30s • 1C", role: "dps", lv: 60, hint: "Pulse LT on Y w/ Continuation", tip: "2 charges! Squeeze LT+Y for GCD, release LT+Y for Continuation oGCD." },
+              x:     { id: "gnb_s2_rt_x",     effect: "+20% Dmg → Sonic Brk", name: "No Mercy",       chain: "→ Sonic", tag: "60s", role: "dps", lv: 2, hint: "20s burst • tap 2× for DoT", tip: "Hit every 60s on cooldown; automatically swaps to Sonic Break (Lv. 54+)." },
+              b:     { id: "gnb_s2_rt_b",     effect: "1-Cart ST Spender",    name: "Burst Strike",   tag: "1 Cart", role: "dps", lv: 30, hint: "Unlocks RT+Y Hypervelocity", tip: "Prevents overcapping Cartridges and triggers Hypervelocity on RT+Y (Lv. 86+)." },
+              a:     { id: "gnb_s2_rt_a",     effect: "+3 Carts → Lion Heart", name: "Bloodfest",     chain: "→ Lion ×3", tag: "60s", role: "dps", lv: 76, hint: "Press A 3× inside No Mercy", tip: "60s CD (6-Cart max)! Press A 3× during No Mercy for Reign of Beasts → Noble Blood → Lion Heart." }
             }
           }
         },
         set1: {
-          title: "Set 1 — Bottom HUD Row (Primary XHB)",
-          subtitle: "ST/AoE Cartridge Builders, Continuation & Heart of Corundum",
           left: {
-            trigger: "HOLD LT",
-            summary: "Set 1 Left: AoE Builders, Dash & Party Mit",
+            deckTag: "SET 1 L",
+            triggerShort: "LT",
+            triggerFull: "HOLD LT",
+            rightHead: "AoE &\nPull Mit",
             tone: "lt",
             slots: {
-              up:    { id: "gnb_s1_lt_up",    name: "Heart of Light",  tag: "90s Party Mit", role: "mit", lv: 64, hint: "10% magic / 5% phys party mit (15s)", tip: "Tap before boss raidwides and stack markers." },
-              left:  { id: "gnb_s1_lt_left",  name: "Rampart",         tag: "90s 20% Mit", role: "mit", lv: 8, hint: "20% mit + +15% self-heal buff", tip: "Identical L4/← coordinate across Tanks." },
-              right: { id: "gnb_s1_lt_right", name: "Reprisal",        tag: "60s -10% AoE", role: "mit", lv: 22, hint: "10% AoE enemy damage down (15s)", tip: "Identical R4/→ coordinate across Tanks." },
-              down:  { id: "gnb_s1_lt_down",  name: "Re-Focus (<2> / <t>)", tag: "Macro #1", role: "util", lv: 1, hint: "Focus Healer / Co-Tank for Corundum/Aurora", tip: "Lets you R3-snap Heart of Corundum or Aurora onto an ally cleanly." },
-              y:     { id: "gnb_s1_lt_y",     name: "Trajectory",      tag: "30s ×2 Dash", role: "util", lv: 56, hint: "20y zero-damage gap closer (2 charges)", tip: "Pure mobility dash—save freely for mechanics and pulls." },
-              x:     { id: "gnb_s1_lt_x",     name: "Fated Circle",    tag: "1-Cart AoE", role: "dps", lv: 72, hint: "AoE Cart spender → RT+Y Fated Brand (96+)", tip: "Spend Cartridges on 2+ mobs and weave Fated Brand on RT+Y!" },
-              b:     { id: "gnb_s1_lt_b",     name: "Demon Slice",     tag: "AoE Step 1", role: "dps", lv: 10, hint: "360° PBAoE combo starter", tip: "Roll B → A on trash packs to build Cartridges." },
-              a:     { id: "gnb_s1_lt_a",     name: "Demon Slaughter", tag: "AoE Step 2", role: "dps", lv: 40, hint: "AoE combo 2 (+1 Cartridge)", tip: "Spend built Cartridges on Double Down and Fated Circle." }
+              up:    { id: "gnb_s1_lt_up",    effect: "10% Raid Magic Mit",   name: "Heart of Light",  tag: "90s", role: "mit", lv: 64, hint: "15s party raidwide defense", tip: "Tap before boss raidwides and stack markers." },
+              left:  { id: "gnb_s1_lt_left",  effect: "20% Mit + +15% Heal",  name: "Rampart",         tag: "90s", role: "mit", lv: 8, hint: "20s staple pull mitigation", tip: "Identical L4/← coordinate across Tanks." },
+              right: { id: "gnb_s1_lt_right", effect: "-10% Enemy AoE Dmg",   name: "Reprisal",        tag: "60s", role: "mit", lv: 22, hint: "Debuffs trash pack & raidwides", tip: "Identical R4/→ coordinate across Tanks." },
+              down:  { id: "gnb_s1_lt_down",  effect: "Focus <2> / <t>",      name: "Re-Focus Macro",  tag: "Macro #1", role: "util", lv: 1, hint: "Lock Co-Tank / Healer on <f>", tip: "Lets you R3-snap Heart of Corundum or Aurora onto an ally cleanly." },
+              y:     { id: "gnb_s1_lt_y",     effect: "20y Gap Closer",       name: "Trajectory",      tag: "30s ×2", role: "util", lv: 56, hint: "0-dmg dash (2 charges)", tip: "Pure mobility dash—save freely for mechanics and pulls." },
+              x:     { id: "gnb_s1_lt_x",     effect: "1-Cart AoE Spender",   name: "Fated Circle",    tag: "1 Cart", role: "dps", lv: 72, hint: "Unlocks RT+Y Fated Brand", tip: "Spend Cartridges on 2+ mobs and weave Fated Brand on RT+Y!" },
+              b:     { id: "gnb_s1_lt_b",     effect: "360° AoE Step 1",      name: "Demon Slice",     tag: "GCD", role: "dps", lv: 10, hint: "Roll B → A on trash packs", tip: "Roll B → A on trash packs to build Cartridges." },
+              a:     { id: "gnb_s1_lt_a",     effect: "AoE Step 2 (+1 Cart)", name: "Demon Slaughter", tag: "GCD", role: "dps", lv: 40, hint: "Builds Cartridges on packs", tip: "Spend built Cartridges on Double Down and Fated Circle." }
             }
           },
           right: {
-            trigger: "HOLD RT",
-            summary: "Set 1 Right: ST Combo, Continuation & Corundum",
+            deckTag: "SET 1 R",
+            triggerShort: "RT",
+            triggerFull: "HOLD RT",
+            rightHead: "Core ST\n& Mit",
             tone: "rt",
             slots: {
-              up:    { id: "gnb_s1_rt_up",    name: "Camouflage",        tag: "90s Mit+Parry", role: "mit", lv: 6, hint: "10% mit + +50% parry rate (20s)", tip: "Strong physical auto-attack mitigation on dungeon trash." },
-              left:  { id: "gnb_s1_rt_left",  name: "Heart of Corundum", tag: "25s Mit+Excog", role: "mit", lv: 68, hint: "15%+15% mit + 900p auto-heal on self/ally", tip: "Press every 25s on trash and tankbusters (or R3 onto a vulnerable ally!).", syncRules: [{ max: 81, name: "Heart of Stone", warn: "No 900p heal (<Lv.82)" }] },
-              right: { id: "gnb_s1_rt_right", name: "Provoke",           tag: "30s 25y Snap", role: "util", lv: 15, hint: "25y aggro snap", tip: "Identical R4/→ coordinate to PLD." },
-              down:  { id: "gnb_s1_rt_down",  name: "Aurora",            tag: "60s ×2 Regen", role: "heal", lv: 45, hint: "18s 1200p Regen on self or target ally", tip: "2 charges—keep rolling on yourself during dungeon pulls or toss onto injured DPS." },
-              y:     { id: "gnb_s1_rt_y",     name: "Continuation",      tag: "Follow-up oGCD", role: "dps", lv: 70, hint: "Rip / Tear / Gouge / Hypervelocity / Brand", tip: "Lights up automatically after Gnashing Fang steps, Burst Strike, and Fated Circle!" },
-              x:     { id: "gnb_s1_rt_x",     name: "Solid Barrel",      tag: "ST Step 3", role: "dps", lv: 26, hint: "ST combo 3 (+1 Cartridge)", tip: "Completes B → A → X." },
-              b:     { id: "gnb_s1_rt_b",     name: "Keen Edge",         tag: "ST Step 1", role: "dps", lv: 1, hint: "ST combo starter", tip: "Clockwise thumb sweep: B → A → X." },
-              a:     { id: "gnb_s1_rt_a",     name: "Brutal Shell",      tag: "ST Step 2", role: "dps", lv: 4, hint: "ST step 2 + self-heal & barrier", tip: "Built-in sustain on every single-target combo cycle." }
+              up:    { id: "gnb_s1_rt_up",    effect: "10% Mit + 50% Parry",  name: "Camouflage",        tag: "90s", role: "mit", lv: 6, hint: "20s trash auto mitigation", tip: "Strong physical auto-attack mitigation on dungeon trash." },
+              left:  { id: "gnb_s1_rt_left",  effect: "Short Mit + 900p Heal", name: "Heart of Corundum", tag: "25s", role: "mit", lv: 68, hint: "15%+15% mit • self or R3 ally", tip: "Press every 25s on trash and tankbusters (or R3 onto a vulnerable ally!).", syncRules: [{ max: 81, effect: "15% Short Mitigation", name: "Heart of Stone", warn: "No heal <82" }] },
+              right: { id: "gnb_s1_rt_right", effect: "25y Aggro Snap",       name: "Provoke",           tag: "30s", role: "util", lv: 15, hint: "Top enmity / long pull", tip: "Identical R4/→ coordinate to PLD." },
+              down:  { id: "gnb_s1_rt_down",  effect: "18s 1200p Regen",      name: "Aurora",            tag: "60s ×2", role: "heal", lv: 45, hint: "2 charges • self or R3 ally", tip: "2 charges—keep rolling on yourself during pulls or toss onto injured DPS." },
+              y:     { id: "gnb_s1_rt_y",     effect: "Follow-Up Weave oGCD", name: "Continuation",      tag: "Proc oGCD", role: "dps", lv: 70, hint: "Press Y after Fang/Burst/Fated", tip: "Lights up automatically after Gnashing Fang steps, Burst Strike, and Fated Circle!" },
+              x:     { id: "gnb_s1_rt_x",     effect: "ST Step 3 (+1 Cart)",  name: "Solid Barrel",      tag: "GCD", role: "dps", lv: 26, hint: "Finishes B → A → X", tip: "Completes B → A → X." },
+              b:     { id: "gnb_s1_rt_b",     effect: "ST Combo Step 1",      name: "Keen Edge",         tag: "GCD", role: "dps", lv: 1, hint: "Clockwise roll: B → A → X", tip: "Clockwise thumb sweep: B → A → X." },
+              a:     { id: "gnb_s1_rt_a",     effect: "ST Step 2 + Shield",   name: "Brutal Shell",      tag: "GCD", role: "dps", lv: 4, hint: "Heals + shields → press X", tip: "Built-in sustain on every single-target combo cycle." }
             }
           }
         }
@@ -1094,75 +1149,79 @@
           {
             id: "drg-heavens",
             label: "Heavens' (Damage) String",
-            note: "Stay on RT the whole way: B (True/Raiden) → A (Lance Barrage) → X (Heavens' Thrust) → Y (Fang & Claw Flank) → Y (Drakesbane).",
+            note: "Stay on RT: B (True/Raiden) → A (Lance Barrage) → X (Heavens' Thrust) → Y (Fang & Claw Flank) → Y (Drakesbane).",
             steps: ["drg_s1_rt_b", "drg_s1_rt_a", "drg_s1_rt_x", "drg_s1_rt_y"]
           }
         ],
         set2: {
-          title: "Set 2 — Top HUD Row (WXHB Visual Mirror)",
-          subtitle: "Life of the Dragon Dives, Backflip & Chaotic Rear String",
           left: {
-            trigger: "HOLD LT → +RT",
-            summary: "Set 2 Left: Dives, Elusive Backflip & Life Surge",
+            deckTag: "WXHB L",
+            triggerShort: "LT→RT",
+            triggerFull: "HOLD LT → +RT",
+            rightHead: "Dives &\nBackflip",
             tone: "lt",
             slots: {
-              up:    { id: "drg_s2_lt_up",    name: "Dragonfire Dive", tag: "120s Jump", role: "dps", lv: 50, hint: "AoE dive → tap again for Rise of Dragon", tip: "Weave inside 2-minute Lance Charge + Battle Litany windows; press again for Rise of the Dragon (Lv. 92+)." },
-              left:  { id: "drg_s2_lt_left",  name: "Life Surge",      tag: "40s ×2 Crit", role: "dps", lv: 6, hint: "Next weaponskill auto-Crits + heals HP", tip: "Weave right before Heavens' Thrust or Drakesbane inside buffs!" },
-              right: { id: "drg_s2_lt_right", name: "Arm's Length",    tag: "120s KB Imm", role: "mit", lv: 32, hint: "6s knockback immunity", tip: "Shared LT→RT + R4/→ knockback immunity coordinate across all 6 jobs." },
-              down:  { id: "drg_s2_lt_down",  name: "Limit Break",     tag: "Melee LB3", role: "dps", lv: 1, hint: "Massive single-target boss finisher", tip: "Fire Melee LB3 (or LB2 in dungeons/trials) once boss drops below ~8–10% and no healers need LB3." },
-              y:     { id: "drg_s2_lt_y",     name: "Elusive Jump",    tag: "30s Backflip", role: "util", lv: 35, hint: "15y backflip → unlocks Enh. Piercing Talon", tip: "Flip out of point-blank AoEs, hit LT→RT+X (Enhanced Talon), and rush back with LT+Y (Winged Glide)." },
-              x:     { id: "drg_s2_lt_x",     name: "Piercing Talon",  tag: "20y Ranged GCD", role: "dps", lv: 15, hint: "Ranged filler (buffed after Elusive Jump)", tip: "Keeps GCD rolling when forced out of melee range." },
-              b:     { id: "drg_s2_lt_b",     name: "Geirskogul",      chain: "→ Nastrond ×3", tag: "60s +15% Life", role: "dps", lv: 60, hint: "Enters Life (+15% dmg) → 3× Nastrond line", tip: "Enters Life of the Dragon immediately every 60s—pair with Lance Charge!" },
-              a:     { id: "drg_s2_lt_a",     name: "Stardiver",       chain: "→ Starcross (Lv.100)", tag: "60s Life Dive", role: "dps", lv: 80, hint: "Big AoE dive during Life → tap for Starcross", tip: "Execute once per 60s Life window (watch animation lock during boss dodges) and follow with Starcross!" }
+              up:    { id: "drg_s2_lt_up",    effect: "AoE Jump → Rise",      name: "Dragonfire Dive", chain: "→ Rise", tag: "120s", role: "dps", lv: 50, hint: "2m burst dive + follow-up", tip: "Weave inside 2-minute Lance Charge + Battle Litany windows; press again for Rise of the Dragon." },
+              left:  { id: "drg_s2_lt_left",  effect: "Auto-Crit + Lifesteal", name: "Life Surge",     tag: "40s ×2", role: "dps", lv: 6, hint: "Use before Heavens' / Drake.", tip: "Weave right before Heavens' Thrust or Drakesbane inside buffs!" },
+              right: { id: "drg_s2_lt_right", effect: "Anti-Knockback",       name: "Arm's Length",    tag: "120s", role: "mit", lv: 32, hint: "6s knockback immunity", tip: "Shared LT→RT + R4/→ knockback immunity coordinate across all 6 jobs." },
+              down:  { id: "drg_s2_lt_down",  effect: "Boss Finisher LB3",    name: "Limit Break",     tag: "Melee LB", role: "dps", lv: 1, hint: "Massive ST boss execute", tip: "Fire Melee LB3 once boss drops below ~8–10% and healers are safe." },
+              y:     { id: "drg_s2_lt_y",     effect: "15y Backflip Escape",  name: "Elusive Jump",    tag: "30s", role: "util", lv: 35, hint: "Buffs next X Piercing Talon", tip: "Flip out of point-blank AoEs, hit LT→RT+X (Enhanced Talon), and rush back with LT+Y." },
+              x:     { id: "drg_s2_lt_x",     effect: "20y Ranged Filler",    name: "Piercing Talon",  tag: "GCD", role: "dps", lv: 15, hint: "Use while out of melee", tip: "Keeps GCD rolling when forced out of melee range." },
+              b:     { id: "drg_s2_lt_b",     effect: "+15% Life → 3× Line",  name: "Geirskogul",      chain: "→ Nastrond", tag: "60s", role: "dps", lv: 60, hint: "Enters Life • tap 3× Nastrond", tip: "Enters Life of the Dragon immediately every 60s—pair with Lance Charge!" },
+              a:     { id: "drg_s2_lt_a",     effect: "Big Dive → Starcross", name: "Stardiver",       chain: "→ Starcross", tag: "60s", role: "dps", lv: 80, hint: "60s Life finisher + follow-up", tip: "Execute once per 60s Life window and follow immediately with Starcross!" }
             }
           },
           right: {
-            trigger: "HOLD RT → +LT",
-            summary: "Set 2 Right: Chaotic Rear String & Wyrmwind",
+            deckTag: "WXHB R",
+            triggerShort: "RT→LT",
+            triggerFull: "HOLD RT → +LT",
+            rightHead: "Chaotic\nString",
             tone: "rt",
             slots: {
-              up:    { id: "drg_s2_rt_up",    name: "Flex / Potion",   tag: "Optional", role: "flex", lv: 1, hint: "Open slot for Tincture or Eureka/Bozja", tip: "Unassigned flex slot." },
-              left:  { id: "drg_s2_rt_left",  name: "Bloodbath",       tag: "90s Lifesteal", role: "heal", lv: 12, hint: "20s physical damage → HP self-sustain", tip: "Pop via L4/← after unavoidable raidwides or if you clip an AoE." },
-              right: { id: "drg_s2_rt_right", name: "Leg Sweep",       tag: "40s 3s Stun", role: "util", lv: 10, hint: "3s melee stun on dungeon trash casts", tip: "Shared RT→LT + R4/→ interrupt/stun slot." },
-              down:  { id: "drg_s2_rt_down",  name: "Flex Slot",       tag: "Optional", role: "flex", lv: 1, hint: "Unassigned flex slot", tip: "Free slot for personal preference." },
-              y:     { id: "drg_s2_rt_y",     name: "Wheeling Thrust", chain: "→ Drakesbane", tag: "Rear Step 4→5", role: "dps", lv: 58, hint: "Rear positional → tap Y again for Drakesbane", tip: "Tap Y twice (Wheeling Thrust → Drakesbane, which builds 1 Firstminds' Focus + grants Raiden Thrust)." },
-              x:     { id: "drg_s2_rt_x",     name: "Chaotic Spring",  tag: "Rear Step 3 DoT", role: "dps", lv: 50, hint: "Rear positional + 24s DoT", tip: "Tap R4/→ (True North) beforehand if the boss rear isn't safe.", syncRules: [{ max: 85, name: "Chaos Thrust" }] },
-              b:     { id: "drg_s2_rt_b",     name: "Wyrmwind Thrust", tag: "2 Focus oGCD", role: "dps", lv: 90, hint: "440p line oGCD every 2 Raiden/Fury cycles", tip: "Fires a 15y line nuke whenever 2 Firstminds' Focus pips light up—don't overcap before Raiden Thrust!" },
-              a:     { id: "drg_s2_rt_a",     name: "Spiral Blow",     tag: "Step 2 (+10% Dmg)", role: "dps", lv: 18, hint: "Grants 30s Power Surge (+10% dmg)", tip: "Always run the Chaotic string first on pull to activate Power Surge.", syncRules: [{ max: 95, name: "Disembowel" }] }
+              up:    { id: "drg_s2_rt_up",    effect: "Open Flex Slot",       name: "Flex / Potion",   tag: "Flex", role: "flex", lv: 1, hint: "Tincture or field action", tip: "Unassigned flex slot." },
+              left:  { id: "drg_s2_rt_left",  effect: "20s Attack Lifesteal", name: "Bloodbath",       tag: "90s", role: "heal", lv: 12, hint: "Heals HP on every melee hit", tip: "Pop via L4/← after unavoidable raidwides or if you clip an AoE." },
+              right: { id: "drg_s2_rt_right", effect: "3s Melee Stun",        name: "Leg Sweep",       tag: "40s", role: "util", lv: 10, hint: "Interrupt trash mob casts", tip: "Shared RT→LT + R4/→ interrupt/stun slot." },
+              down:  { id: "drg_s2_rt_down",  effect: "Open Flex Slot",       name: "Flex Slot",       tag: "Flex", role: "flex", lv: 1, hint: "Unassigned flex button", tip: "Free slot for personal preference." },
+              y:     { id: "drg_s2_rt_y",     effect: "Rear Step 4 → Step 5", name: "Wheeling Thrust", chain: "→ Drakesbane", tag: "Rear GCD", role: "dps", lv: 58, hint: "Tap Y twice (Rear → Drake.)", tip: "Tap Y twice (Wheeling Thrust → Drakesbane, building 1 Wyrmwind Focus pip)." },
+              x:     { id: "drg_s2_rt_x",     effect: "Rear Step 3 + 24s DoT", name: "Chaotic Spring", tag: "Rear DoT", role: "dps", lv: 50, hint: "Rear hit (or R4 True North)", tip: "Tap R4/→ (True North) beforehand if the boss rear isn't safe.", syncRules: [{ max: 85, name: "Chaos Thrust" }] },
+              b:     { id: "drg_s2_rt_b",     effect: "2-Pip Line Nuke oGCD", name: "Wyrmwind Thrust", tag: "2 Focus", role: "dps", lv: 90, hint: "Spend 2 Focus pips before step 1", tip: "Fires a 440p 15y line nuke whenever 2 Firstminds' Focus pips fill up!" },
+              a:     { id: "drg_s2_rt_a",     effect: "Step 2 (+10% Dmg Buff)", name: "Spiral Blow",   tag: "30s Buff", role: "dps", lv: 18, hint: "Activates Power Surge → X", tip: "Run Chaotic string first on pull to activate +10% Power Surge.", syncRules: [{ max: 95, name: "Disembowel" }] }
             }
           }
         },
         set1: {
-          title: "Set 1 — Bottom HUD Row (Primary XHB)",
-          subtitle: "Line AoE, Raid Buffs, Heavens' String & True North",
           left: {
-            trigger: "HOLD LT",
-            summary: "Set 1 Left: Line AoE, Dash & 60s/120s Buffs",
+            deckTag: "SET 1 L",
+            triggerShort: "LT",
+            triggerFull: "HOLD LT",
+            rightHead: "Line AoE\n& Buffs",
             tone: "lt",
             slots: {
-              up:    { id: "drg_s1_lt_up",    name: "Battle Litany",    tag: "120s +10% Crit", role: "util", lv: 52, hint: "+10% party Critical Hit rate (20s)", tip: "Press every 2 minutes alongside Lance Charge and Geirskogul." },
-              left:  { id: "drg_s1_lt_left",  name: "Feint",            tag: "90s Boss Mit", role: "mit", lv: 22, hint: "Boss deals -10% phys / -5% magic dmg (15s)", tip: "Your healers will love you—tap L4/← before heavy raidwides and stack markers!" },
-              right: { id: "drg_s1_lt_right", name: "Lance Charge",     tag: "60s +10% Dmg", role: "dps", lv: 30, hint: "+10% personal damage for 20s", tip: "Hit every 60s on cooldown right before Geirskogul." },
-              down:  { id: "drg_s1_lt_down",  name: "Re-Focus (<2> / <t>)", tag: "Macro #1", role: "util", lv: 1, hint: "Focus Boss castbar or Tank (<2>)", tip: "Focus the Boss to keep its castbar pinned while dodging." },
-              y:     { id: "drg_s1_lt_y",     name: "Winged Glide",     tag: "60s ×2 Dash", role: "util", lv: 45, hint: "20y zero-damage rush to enemy (2 chg)", tip: "Snap back into melee uptime immediately after boss point-blank AoEs." },
-              x:     { id: "drg_s1_lt_x",     name: "Coerthan Torment", tag: "Line AoE 3", role: "dps", lv: 72, hint: "Line AoE finisher → Draconian Fury ready", tip: "Upgrades your next Doom Spike into Draconian Fury (+1 Wyrmwind pip!)." },
-              b:     { id: "drg_s1_lt_b",     name: "Doom Spike",       chain: "→ Draconian Fury", tag: "Line AoE 1", role: "dps", lv: 40, hint: "10y straight-line AoE starter", tip: "Position slightly outside the pack aiming through the center so the 10y line hits every mob." },
-              a:     { id: "drg_s1_lt_a",     name: "Sonic Thrust",     tag: "Line AoE 2", role: "dps", lv: 62, hint: "Line AoE step 2 + refreshes Power Surge", tip: "Maintains your +10% Power Surge buff automatically during trash pulls!" }
+              up:    { id: "drg_s1_lt_up",    effect: "+10% Raid Crit Buff",  name: "Battle Litany",    tag: "120s", role: "util", lv: 52, hint: "20s party burst every 2m", tip: "Press every 2 minutes alongside Lance Charge and Geirskogul." },
+              left:  { id: "drg_s1_lt_left",  effect: "-10% Boss Dmg Mit",    name: "Feint",            tag: "90s", role: "mit", lv: 22, hint: "15s boss raidwide/buster mit", tip: "Tap L4/← before heavy raidwides and stack markers!" },
+              right: { id: "drg_s1_lt_right", effect: "+10% Personal Dmg",    name: "Lance Charge",     tag: "60s", role: "dps", lv: 30, hint: "Hit every 60s w/ Geirskogul", tip: "Hit every 60s on cooldown right before Geirskogul." },
+              down:  { id: "drg_s1_lt_down",  effect: "Focus <2> / <t>",      name: "Re-Focus Macro",   tag: "Macro #1", role: "util", lv: 1, hint: "Pin Boss castbar on <f>", tip: "Focus the Boss to keep its castbar pinned while dodging." },
+              y:     { id: "drg_s1_lt_y",     effect: "20y Rush Gap Closer",  name: "Winged Glide",     tag: "60s ×2", role: "util", lv: 45, hint: "0-dmg dash to target (2 chg)", tip: "Snap back into melee uptime immediately after boss AoEs." },
+              x:     { id: "drg_s1_lt_x",     effect: "Line AoE Step 3",      name: "Coerthan Torment", tag: "GCD", role: "dps", lv: 72, hint: "Unlocks Draconian Fury (+pip)", tip: "Upgrades your next Doom Spike into Draconian Fury (+1 Wyrmwind pip!)." },
+              b:     { id: "drg_s1_lt_b",     effect: "Line AoE Step 1",      name: "Doom Spike",       chain: "→ Fury", tag: "GCD", role: "dps", lv: 40, hint: "Aim 10y line through pack", tip: "Stand at pack edge aiming through the center so all mobs get hit." },
+              a:     { id: "drg_s1_lt_a",     effect: "Line AoE 2 (+10% Buff)", name: "Sonic Thrust",   tag: "GCD", role: "dps", lv: 62, hint: "Refreshes Power Surge", tip: "Maintains your +10% Power Surge buff automatically during trash pulls!" }
             }
           },
           right: {
-            trigger: "HOLD RT",
-            summary: "Set 1 Right: Heavens' Flank String & True North",
+            deckTag: "SET 1 R",
+            triggerShort: "RT",
+            triggerFull: "HOLD RT",
+            rightHead: "Heavens'\nString",
             tone: "rt",
             slots: {
-              up:    { id: "drg_s1_rt_up",    name: "High Jump",       chain: "→ Mirage Dive", tag: "30s Jump", role: "dps", lv: 30, hint: "30s fast jump → tap again for Mirage Dive", tip: "Minimal animation lock—use on cooldown every 30s and weave Mirage Dive within 15s.", syncRules: [{ max: 73, name: "Jump" }] },
-              left:  { id: "drg_s1_rt_left",  name: "Second Wind",     tag: "120s 800p Heal", role: "heal", lv: 8, hint: "Instant 800p personal heal", tip: "Quick L4/← panic self-heal." },
-              right: { id: "drg_s1_rt_right", name: "True North",      tag: "45s ×2 Pos.", role: "util", lv: 50, hint: "10s ignore Flank/Rear positionals (2 chg)", tip: "Tap R4/→ without lifting your left thumb whenever a boss spins or covers its rear/flank!" },
-              down:  { id: "drg_s1_rt_down",  name: "Flex Slot",       tag: "Optional", role: "flex", lv: 1, hint: "Unassigned flex slot", tip: "Free slot." },
-              y:     { id: "drg_s1_rt_y",     name: "Fang and Claw",   chain: "→ Drakesbane", tag: "Flank Step 4→5", role: "dps", lv: 56, hint: "Flank positional → tap Y again for Drakesbane", tip: "Tap Y twice to finish the Heavens' string and unlock Raiden Thrust." },
-              x:     { id: "drg_s1_rt_x",     name: "Heavens' Thrust", tag: "Step 3 Nuke", role: "dps", lv: 26, hint: "High-potency step 3 (pair w/ Life Surge)", tip: "Prime target for Life Surge auto-Crit.", syncRules: [{ max: 85, name: "Full Thrust" }] },
-              b:     { id: "drg_s1_rt_b",     name: "True Thrust",     chain: "→ Raiden Thrust", tag: "Shared Step 1", role: "dps", lv: 1, hint: "Starts BOTH 5-hit strings (+1 Focus pip)", tip: "Alternate Chaotic string (RT→LT) and Heavens' string (RT) after every step-1 press." },
-              a:     { id: "drg_s1_rt_a",     name: "Lance Barrage",   tag: "Step 2", role: "dps", lv: 4, hint: "Heavens' string step 2", tip: "Leads into Heavens' Thrust on X.", syncRules: [{ max: 95, name: "Vorpal Thrust" }] }
+              up:    { id: "drg_s1_rt_up",    effect: "30s Jump → Mirage",    name: "High Jump",       chain: "→ Mirage", tag: "30s", role: "dps", lv: 30, hint: "Weave every 30s + tap 2×", tip: "Fast jump—use on cooldown every 30s and weave Mirage Dive within 15s.", syncRules: [{ max: 73, name: "Jump" }] },
+              left:  { id: "drg_s1_rt_left",  effect: "Instant 800p Self-Heal", name: "Second Wind",   tag: "120s", role: "heal", lv: 8, hint: "Quick L4 personal panic heal", tip: "Quick L4/← panic self-heal." },
+              right: { id: "drg_s1_rt_right", effect: "Ignore Positionals",   name: "True North",      tag: "45s ×2", role: "util", lv: 50, hint: "10s Flank/Rear bypass on R4", tip: "Tap R4/→ without lifting your left thumb whenever a boss spins!" },
+              down:  { id: "drg_s1_rt_down",  effect: "Open Flex Slot",       name: "Flex Slot",       tag: "Flex", role: "flex", lv: 1, hint: "Unassigned flex button", tip: "Free slot." },
+              y:     { id: "drg_s1_rt_y",     effect: "Flank Step 4 → Step 5", name: "Fang and Claw",  chain: "→ Drakesbane", tag: "Flank GCD", role: "dps", lv: 56, hint: "Tap Y twice (Flank → Drake.)", tip: "Tap Y twice to finish the Heavens' string and unlock Raiden Thrust." },
+              x:     { id: "drg_s1_rt_x",     effect: "Heavy Step 3 Hit",     name: "Heavens' Thrust", tag: "GCD", role: "dps", lv: 26, hint: "Pair w/ Life Surge auto-Crit", tip: "Prime target for Life Surge auto-Crit.", syncRules: [{ max: 85, name: "Full Thrust" }] },
+              b:     { id: "drg_s1_rt_b",     effect: "Shared Combo Step 1",  name: "True Thrust",     chain: "→ Raiden", tag: "GCD", role: "dps", lv: 1, hint: "Starts BOTH 5-hit strings", tip: "Alternate Chaotic string (RT→LT) and Heavens' string (RT) after step 1." },
+              a:     { id: "drg_s1_rt_a",     effect: "Heavens' Step 2",      name: "Lance Barrage",   tag: "GCD", role: "dps", lv: 4, hint: "Leads into X Heavens' Thrust", tip: "Leads into Heavens' Thrust on X.", syncRules: [{ max: 95, name: "Vorpal Thrust" }] }
             }
           }
         }
@@ -1171,86 +1230,90 @@
       DNC: {
         code: "DNC",
         label: "DNC (Dancer)",
-        defaultInspectNote: "Dance Steps match Face buttons 1-2-3-4 on BOTH RT and LT: B (1 Red), A (2 Blue), X (3 Green), Y (4 Yellow)!",
+        defaultInspectNote: "Dance Steps align 1-2-3-4 on BOTH RT and LT: B (1 Red), A (2 Blue), X (3 Green), Y (4 Yellow)!",
         chords: [
           {
             id: "dnc-standard",
-            label: "30s Standard Step Loop",
+            label: "30s Standard Step",
             note: "RT→LT+Y (Standard Step) → hit 2 lit steps on RT (B/A/X/Y) → RT→LT+Y (Finish) → LT→RT+B (Last Dance).",
             steps: ["dnc_s2_rt_y", "dnc_s1_rt_b", "dnc_s2_lt_b"]
           },
           {
             id: "dnc-tech",
             label: "120s Technical Burst",
-            note: "LT+↑ (Tech Step → 4 lit steps → Tech Finish) → RT+↑ (Devilment) + RT+→ (Flourish) → Dance of Dawn + Starfall + Tillana + Finishing Move!",
+            note: "LT+↑ (Tech Step → 4 steps → Finish) → RT+↑ (Devilment) + RT+→ (Flourish) → Dawn + Starfall + Tillana + Finishing Move!",
             steps: ["dnc_s1_lt_up", "dnc_s1_rt_up", "dnc_s1_rt_right", "dnc_s2_rt_b", "dnc_s2_rt_y"]
           }
         ],
         set2: {
-          title: "Set 2 — Top HUD Row (WXHB Visual Mirror)",
-          subtitle: "En Avant Dash, Feathers, Standard Step & Saber/Dawn",
           left: {
-            trigger: "HOLD LT → +RT",
-            summary: "Set 2 Left: Dash, Last Dance, AoE Feathers & Mit",
+            deckTag: "WXHB L",
+            triggerShort: "LT→RT",
+            triggerFull: "HOLD LT → +RT",
+            rightHead: "Dash &\nFeathers",
             tone: "lt",
             slots: {
-              up:    { id: "dnc_s2_lt_up",    name: "Leg Graze",       tag: "30s Heavy", role: "util", lv: 6, hint: "40% Heavy slow (solo FATE/overworld kiting)", tip: "Overworld/deep dungeon utility." },
-              left:  { id: "dnc_s2_lt_left",  name: "Improvisation",   chain: "→ Improvised Finish", tag: "120s Raid Shld", role: "mit", lv: 80, hint: "Tap twice in combat for instant 5%+ party shield", tip: "Tap L4/← twice between GCDs before a heavy raidwide for an instant 5%-HP party barrier + Regen (or hold during boss untargetable downtime for 10%)." },
-              right: { id: "dnc_s2_lt_right", name: "Arm's Length",    tag: "120s KB Imm", role: "mit", lv: 32, hint: "6s knockback immunity", tip: "Shared LT→RT + R4/→ knockback immunity slot." },
-              down:  { id: "dnc_s2_lt_down",  name: "Limit Break",     tag: "Ranged Line LB", role: "dps", lv: 1, hint: "Huge line AoE LB on wall-to-wall trash!", tip: "Don't let LB sit full all dungeon—blast a giant wall-to-wall trash pack with Ranged LB1/LB2!" },
-              y:     { id: "dnc_s2_lt_y",     name: "En Avant",        tag: "30s ×3 Dash", role: "util", lv: 50, hint: "10y instant forward dash (3 charges)", tip: "Effortless last-second AoE dodges in any facing direction." },
-              x:     { id: "dnc_s2_lt_x",     name: "Fan Dance IV",    tag: "Flourish Cone", role: "dps", lv: 86, hint: "15y frontal cone oGCD granted by Flourish", tip: "Aim toward the boss/pack and weave once per 60s Flourish." },
-              b:     { id: "dnc_s2_lt_b",     name: "Last Dance",      tag: "520p Cleave GCD", role: "dps", lv: 92, hint: "Follow-up GCD unlocked by Standard/Finishing", tip: "Spend before your next Standard Step / Finishing Move overwrites the buff!" },
-              a:     { id: "dnc_s2_lt_a",     name: "Fan Dance II",    tag: "AoE Feather", role: "dps", lv: 50, hint: "360° AoE Feather oGCD (3+ enemies)", tip: "50% chance to grant Fan Dance III (RT→LT+X). Keep 3 Feathers banked for 2m burst." }
+              up:    { id: "dnc_s2_lt_up",    effect: "40% Heavy Slow",       name: "Leg Graze",       tag: "30s", role: "util", lv: 6, hint: "Solo overworld kiting", tip: "Overworld/deep dungeon utility." },
+              left:  { id: "dnc_s2_lt_left",  effect: "Party Shield + HoT",   name: "Improvisation",   chain: "→ Finish", tag: "120s", role: "mit", lv: 80, hint: "Double-tap L4 for 5% barrier", tip: "Tap L4/← twice between GCDs before a heavy raidwide for an instant 5%-HP party barrier + Regen." },
+              right: { id: "dnc_s2_lt_right", effect: "Anti-Knockback",       name: "Arm's Length",    tag: "120s", role: "mit", lv: 32, hint: "6s knockback immunity", tip: "Shared LT→RT + R4/→ knockback immunity slot." },
+              down:  { id: "dnc_s2_lt_down",  effect: "Line Trash Nuke LB",   name: "Limit Break",     tag: "Ranged LB", role: "dps", lv: 1, hint: "Blast big dungeon wall pulls!", tip: "Blast a giant wall-to-wall dungeon trash pack with Ranged LB1/LB2!" },
+              y:     { id: "dnc_s2_lt_y",     effect: "10y Forward Dash",     name: "En Avant",        tag: "30s ×3", role: "util", lv: 50, hint: "3-charge instant dodge", tip: "Effortless last-second AoE dodges in any facing direction." },
+              x:     { id: "dnc_s2_lt_x",     effect: "Cone Burst oGCD",      name: "Fan Dance IV",    tag: "Flourish", role: "dps", lv: 86, hint: "15y frontal cone proc", tip: "Aim toward the boss/pack and weave once per 60s Flourish." },
+              b:     { id: "dnc_s2_lt_b",     effect: "520p Cleave Follow-Up", name: "Last Dance",     tag: "Proc GCD", role: "dps", lv: 92, hint: "Unlocked by Standard/Finish.", tip: "Spend before your next Standard Step / Finishing Move overwrites the buff!" },
+              a:     { id: "dnc_s2_lt_a",     effect: "360° AoE Feather",     name: "Fan Dance II",    tag: "1 Feather", role: "dps", lv: 50, hint: "Spend Feathers on 3+ mobs", tip: "50% chance to grant Fan Dance III (RT→LT+X)." }
             }
           },
           right: {
-            trigger: "HOLD RT → +LT",
-            summary: "Set 2 Right: Standard Step, Saber/Dawn & ST Feathers",
+            deckTag: "WXHB R",
+            triggerShort: "RT→LT",
+            triggerFull: "HOLD RT → +LT",
+            rightHead: "Step &\nEsprit",
             tone: "rt",
             slots: {
-              up:    { id: "dnc_s2_rt_up",    name: "Foot Graze",      tag: "30s Bind", role: "util", lv: 10, hint: "10s Bind (solo/deep dungeon CC)", tip: "Stops an overworld/deep-dungeon target in place (breaks on damage)." },
-              left:  { id: "dnc_s2_rt_left",  name: "Second Wind",     tag: "120s 800p Heal", role: "heal", lv: 8, hint: "Instant 800p personal panic heal", tip: "Pairs with Curing Waltz (RT + L4/←) for great self-sustain." },
-              right: { id: "dnc_s2_rt_right", name: "Head Graze",      tag: "30s Interrupt", role: "util", lv: 24, hint: "25y interrupt for flashing enemy castbars", tip: "Ranged interrupt—great for alliance raid and dungeon add casts!" },
-              down:  { id: "dnc_s2_rt_down",  name: "Closed Position", tag: "Dance Partner", role: "util", lv: 60, hint: "Bind Dance Partner • RE-APPLY ON SYNC!", tip: "Pick a Melee DPS (SAM/VPR/MNK/RPR/DRG/NIN) or Pictomancer/BLM at gate start. Level sync strips Partner!" },
-              y:     { id: "dnc_s2_rt_y",     name: "Standard Step",   chain: "→ Finish / Finishing Move", tag: "30s +5% Buff", role: "dps", lv: 15, hint: "2-step dance (or 1-GCD Finishing Move!)", tip: "Hit every 30s (15y AoE around you!). After Flourish (Lv. 96+), fires Finishing Move in 1 GCD with zero dance steps!" },
-              x:     { id: "dnc_s2_rt_x",     name: "Fan Dance III",   tag: "Proc Cleave oGCD", role: "dps", lv: 66, hint: "200p cleave oGCD from Feather/Flourish", tip: "Always spend Threefold Fan Dance before firing another Fan Dance I/II!" },
-              b:     { id: "dnc_s2_rt_b",     name: "Saber Dance",     chain: "→ Dance of the Dawn (100)", tag: "50 Esprit GCD", role: "dps", lv: 76, hint: "50 Esprit cleave (becomes 1000p Dawn in 2m)", tip: "Don't let Esprit cap at 100! During Technical + Devilment at Lv. 100, upgrades once into 1,000p Dance of the Dawn." },
-              a:     { id: "dnc_s2_rt_a",     name: "Fan Dance",       tag: "ST Feather", role: "dps", lv: 30, hint: "ST Feather oGCD (1–2 targets)", tip: "Pool 3/4 Feathers for 2m Technical Step burst; spend at 4/4 so you never overcap." }
+              up:    { id: "dnc_s2_rt_up",    effect: "10s Target Bind",      name: "Foot Graze",      tag: "30s", role: "util", lv: 10, hint: "Solo CC (breaks on hit)", tip: "Stops an overworld/deep-dungeon target in place." },
+              left:  { id: "dnc_s2_rt_left",  effect: "Instant 800p Self-Heal", name: "Second Wind",   tag: "120s", role: "heal", lv: 8, hint: "Personal panic heal", tip: "Pairs with Curing Waltz (RT + L4/←) for great self-sustain." },
+              right: { id: "dnc_s2_rt_right", effect: "25y Cast Interrupt",   name: "Head Graze",      tag: "30s", role: "util", lv: 24, hint: "Cancel flashing red castbars", tip: "Ranged interrupt—great for alliance raid and dungeon add casts!" },
+              down:  { id: "dnc_s2_rt_down",  effect: "Bind Dance Partner",   name: "Closed Position", tag: "Partner", role: "util", lv: 60, hint: "Pick Melee/Picto • CHECK SYNC!", tip: "Pick a Melee DPS or Pictomancer at gate start. Level sync strips Partner!" },
+              y:     { id: "dnc_s2_rt_y",     effect: "2-Step Dance (+5% Dmg)", name: "Standard Step", chain: "→ Finish", tag: "30s", role: "dps", lv: 15, hint: "1-GCD Finishing Move w/ Flour.", tip: "Hit every 30s! After Flourish (Lv. 96+), fires Finishing Move in 1 GCD without dancing!" },
+              x:     { id: "dnc_s2_rt_x",     effect: "Proc Cleave oGCD",     name: "Fan Dance III",   tag: "Proc oGCD", role: "dps", lv: 66, hint: "Spend before next Feather!", tip: "Always spend Threefold Fan Dance before firing another Fan Dance I/II!" },
+              b:     { id: "dnc_s2_rt_b",     effect: "50-Esprit Cleave → Dawn", name: "Saber Dance",  chain: "→ Dawn", tag: "50 Esprit", role: "dps", lv: 76, hint: "Don't cap 100 • 1000p in 2m", tip: "Spend before 100 Esprit; upgrades once into 1,000p Dance of the Dawn during 2m burst!" },
+              a:     { id: "dnc_s2_rt_a",     effect: "ST Feather Weave",     name: "Fan Dance",       tag: "1 Feather", role: "dps", lv: 30, hint: "Pool 3 for 2m • spend at 4", tip: "Pool 3/4 Feathers for 2m Technical burst; spend at 4/4 so you never overcap." }
             }
           }
         },
         set1: {
-          title: "Set 1 — Bottom HUD Row (Primary XHB)",
-          subtitle: "Aligned 1-2-3-4 Dance Steps (B=1 Red, A=2 Blue, X=3 Green, Y=4 Yellow)",
           left: {
-            trigger: "HOLD LT",
-            summary: "Set 1 Left: AoE Steps 1–4, Samba & Technical",
+            deckTag: "SET 1 L",
+            triggerShort: "LT",
+            triggerFull: "HOLD LT",
+            rightHead: "AoE\nSteps",
             tone: "lt",
             slots: {
-              up:    { id: "dnc_s1_lt_up",    name: "Technical Step",  chain: "→ Finish → Tillana", tag: "120s Raid +5%", role: "dps", lv: 70, hint: "4-step raid buff → tap again for Tillana (+50 Esp)", tip: "Press every 2m on cooldown: hit 4 lit steps, tap LT+↑ for Technical Finish, and spend free Tillana (+50 Esprit) inside buffs!" },
-              left:  { id: "dnc_s1_lt_left",  name: "Shield Samba",    tag: "90s 15% Mit", role: "mit", lv: 56, hint: "15% party damage reduction for 15s", tip: "Tap L4/← before boss raidwides (note: doesn't stack with Troubadour/Tactician)." },
-              right: { id: "dnc_s1_lt_right", name: "Peloton",         tag: "Party Speed", role: "util", lv: 20, hint: "Out-of-combat party sprint between pulls", tip: "Tap R4/→ right as the last mob of each trash pack dies!" },
-              down:  { id: "dnc_s1_lt_down",  name: "Re-Focus (<2> / <t>)", tag: "Macro #1", role: "util", lv: 1, hint: "Focus Dance Partner or Boss", tip: "Focus your Dance Partner to gauge Curing Waltz overlap range." },
-              y:     { id: "dnc_s1_lt_y",     name: "Bloodshower",     tag: "AoE Proc • Step 4", role: "dps", lv: 45, hint: "Silken Flow AoE proc / Yellow Pirouette", tip: "50% chance to grant a Feather." },
-              x:     { id: "dnc_s1_lt_x",     name: "Rising Windmill", tag: "AoE Proc • Step 3", role: "dps", lv: 35, hint: "Silken Symmetry AoE proc / Green Jete", tip: "50% chance to grant a Feather." },
-              b:     { id: "dnc_s1_lt_b",     name: "Windmill",        tag: "AoE 1 • Step 1", role: "dps", lv: 15, hint: "PBAoE combo 1 / Red Emboite", tip: "5y PBAoE around you—stand near the trash pile!" },
-              a:     { id: "dnc_s1_lt_a",     name: "Bladeshower",     tag: "AoE 2 • Step 2", role: "dps", lv: 25, hint: "PBAoE combo 2 / Blue Entrechat", tip: "50% chance to proc Bloodshower." }
+              up:    { id: "dnc_s1_lt_up",    effect: "4-Step Raid +5% Buff", name: "Technical Step",  chain: "→ Tillana", tag: "120s", role: "dps", lv: 70, hint: "4 steps → Finish → Tillana", tip: "Press every 2m: hit 4 lit steps, tap LT+↑ for Finish, then tap again for Tillana (+50 Esprit)!" },
+              left:  { id: "dnc_s1_lt_left",  effect: "15% Party Mitigation", name: "Shield Samba",    tag: "90s", role: "mit", lv: 56, hint: "15s raidwide damage reduction", tip: "Tap L4/← before boss raidwides." },
+              right: { id: "dnc_s1_lt_right", effect: "Party Run Speed",      name: "Peloton",         tag: "Out-Cbt", role: "util", lv: 20, hint: "Tap between dungeon pulls", tip: "Tap R4/→ right as the last mob of each trash pack dies!" },
+              down:  { id: "dnc_s1_lt_down",  effect: "Focus <2> / <t>",      name: "Re-Focus Macro",  tag: "Macro #1", role: "util", lv: 1, hint: "Track Partner or Boss", tip: "Focus your Dance Partner to gauge Curing Waltz overlap range." },
+              y:     { id: "dnc_s1_lt_y",     effect: "AoE Proc • Step 4 Yel", name: "Bloodshower",    tag: "Proc / #4", role: "dps", lv: 45, hint: "5y PBAoE + 50% Feather", tip: "50% chance to grant a Feather." },
+              x:     { id: "dnc_s1_lt_x",     effect: "AoE Proc • Step 3 Grn", name: "Rising Windmill", tag: "Proc / #3", role: "dps", lv: 35, hint: "5y PBAoE + 50% Feather", tip: "50% chance to grant a Feather." },
+              b:     { id: "dnc_s1_lt_b",     effect: "AoE 1 • Step 1 Red",   name: "Windmill",        tag: "GCD / #1", role: "dps", lv: 15, hint: "Stand near pack (5y PBAoE)", tip: "5y PBAoE around you—stand near the trash pile!" },
+              a:     { id: "dnc_s1_lt_a",     effect: "AoE 2 • Step 2 Blu",   name: "Bladeshower",     tag: "GCD / #2", role: "dps", lv: 25, hint: "50% Bloodshower proc", tip: "50% chance to proc Bloodshower." }
             }
           },
           right: {
-            trigger: "HOLD RT",
-            summary: "Set 1 Right: ST Steps 1–4, Waltz, Flourish & Devilment",
+            deckTag: "SET 1 R",
+            triggerShort: "RT",
+            triggerFull: "HOLD RT",
+            rightHead: "ST &\nBurst",
             tone: "rt",
             slots: {
-              up:    { id: "dnc_s1_rt_up",    name: "Devilment",       chain: "→ Starfall Dance (90+)", tag: "120s +20% Crit/DH", role: "dps", lv: 62, hint: "+20% Crit & DH w/ Partner → auto-Crit Starfall", tip: "Enable Devilment → Starfall Dance in Action Change Settings! Weave right after Technical Finish." },
-              left:  { id: "dnc_s1_rt_left",  name: "Curing Waltz",    tag: "60s Dual Heal", role: "heal", lv: 52, hint: "300p×2 AoE heal around YOU & Partner!", tip: "Stand next to your Dance Partner during stack markers so both 3y heal pulses overlap for 600p!" },
-              right: { id: "dnc_s1_rt_right", name: "Flourish",        tag: "60s All Procs", role: "dps", lv: 72, hint: "Grants all procs + Fan III/IV + Finishing Move", tip: "Weave every 60s in combat after spending existing procs." },
-              down:  { id: "dnc_s1_rt_down",  name: "Flex Slot",       tag: "Optional", role: "flex", lv: 1, hint: "Open slot (or Starfall Dance if unlinked)", tip: "Available flex button." },
-              y:     { id: "dnc_s1_rt_y",     name: "Fountainfall",    tag: "ST Proc • Step 4", role: "dps", lv: 40, hint: "Silken Flow ST proc / Yellow Pirouette", tip: "25y ranged proc + 50% Feather chance." },
-              x:     { id: "dnc_s1_rt_x",     name: "Reverse Cascade", tag: "ST Proc • Step 3", role: "dps", lv: 20, hint: "Silken Symmetry ST proc / Green Jete", tip: "25y ranged proc + 50% Feather chance." },
-              b:     { id: "dnc_s1_rt_b",     name: "Cascade",         tag: "ST 1 • Step 1", role: "dps", lv: 1, hint: "ST combo 1 / Red Emboite", tip: "Default ranged filler step 1." },
-              a:     { id: "dnc_s1_rt_a",     name: "Fountain",        tag: "ST 2 • Step 2", role: "dps", lv: 2, hint: "ST combo 2 / Blue Entrechat", tip: "15 Esprit at Lv. 84+ and 50% Fountainfall proc." }
+              up:    { id: "dnc_s1_rt_up",    effect: "+20% Crit/DH → Starfall", name: "Devilment",    chain: "→ Starfall", tag: "120s", role: "dps", lv: 62, hint: "Weave after Tech → tap 2×", tip: "Enable Devilment → Starfall Dance in Action Change Settings! Weave right after Technical Finish." },
+              left:  { id: "dnc_s1_rt_left",  effect: "Dual Partner AoE Heal", name: "Curing Waltz",   tag: "60s", role: "heal", lv: 52, hint: "Stack w/ Partner for 600p!", tip: "Stand next to your Dance Partner during stack markers so both 3y pulses overlap for 600p!" },
+              right: { id: "dnc_s1_rt_right", effect: "Grant All Procs",      name: "Flourish",        tag: "60s", role: "dps", lv: 72, hint: "All procs + Fan 3/4 + Finish.", tip: "Weave every 60s in combat after spending existing procs." },
+              down:  { id: "dnc_s1_rt_down",  effect: "Open Flex Slot",       name: "Flex Slot",       tag: "Flex", role: "flex", lv: 1, hint: "Or unlinked Starfall Dance", tip: "Available flex button." },
+              y:     { id: "dnc_s1_rt_y",     effect: "ST Proc • Step 4 Yel", name: "Fountainfall",    tag: "Proc / #4", role: "dps", lv: 40, hint: "25y proc + 50% Feather", tip: "25y ranged proc + 50% Feather chance." },
+              x:     { id: "dnc_s1_rt_x",     effect: "ST Proc • Step 3 Grn", name: "Reverse Cascade", tag: "Proc / #3", role: "dps", lv: 20, hint: "25y proc + 50% Feather", tip: "25y ranged proc + 50% Feather chance." },
+              b:     { id: "dnc_s1_rt_b",     effect: "ST 1 • Step 1 Red",    name: "Cascade",         tag: "GCD / #1", role: "dps", lv: 1, hint: "25y ranged starter", tip: "Default ranged filler step 1." },
+              a:     { id: "dnc_s1_rt_a",     effect: "ST 2 • Step 2 Blu",    name: "Fountain",        tag: "GCD / #2", role: "dps", lv: 2, hint: "+15 Esprit + 50% proc", tip: "+15 Esprit at Lv. 84+ and 50% Fountainfall proc." }
             }
           }
         }
@@ -1264,42 +1327,44 @@
           {
             id: "set8-hunt",
             label: "Solo Hunt / FATE Setup",
-            note: "RT+Y (Gysahl Greens to summon Chocobo) → LT+B (Healer Stance for comfy solo marks) → RT+B (Mount Roulette to fly to bills).",
+            note: "RT+Y (Gysahl Greens to summon Chocobo) → LT+B (Healer Stance) → RT+B (Mount Roulette to fly to marks).",
             steps: ["s8_rt_y", "s8_lt_b", "s8_rt_b"]
           }
         ],
         set2: null,
         set1: {
-          title: "Shared Set 8 — Out-of-Combat, Travel & Chocobo Companion",
-          subtitle: "Tap RB when weapon is sheathed • Shared across PLD, GNB, WHM, SGE, DRG & DNC",
           left: {
-            trigger: "HOLD LT (Set 8)",
-            summary: "Set 8 Left: Chocobo Stances & 1-Tap Gear Sets",
+            deckTag: "SET 8 L",
+            triggerShort: "LT",
+            triggerFull: "HOLD LT (Set 8)",
+            rightHead: "Chocobo\n& Jobs",
             tone: "lt",
             slots: {
-              up:    { id: "s8_lt_up",    name: "Gear Set: PLD",       tag: "Quick Swap", role: "util", lv: 1, hint: "Optional 1-tap Paladin swap", tip: "Drag your Paladin Gear Set from Character > Gear Set List." },
-              left:  { id: "s8_lt_left",  name: "Gear Set: WHM / SGE", tag: "Quick Swap", role: "heal", lv: 1, hint: "Optional 1-tap Healer swap", tip: "Instant 1-tap swap between your Healer sets out of combat." },
-              right: { id: "s8_lt_right", name: "Gear Set: GNB",       tag: "Quick Swap", role: "util", lv: 1, hint: "Optional 1-tap Gunbreaker swap", tip: "Drag your Gunbreaker Gear Set here." },
-              down:  { id: "s8_lt_down",  name: "Re-Focus (<2> / <t>)", tag: "Macro #1", role: "util", lv: 1, hint: "Same LT+↓ Focus macro slot as Set 1", tip: "Identical coordinate whether you are on Set 1 or Set 8." },
-              y:     { id: "s8_lt_y",     name: "Chocobo: Free Stance",     tag: "Companion", role: "util", lv: 1, hint: "Default balanced attack + heal AI", tip: "Actions & Traits > Companion > Free Stance." },
-              x:     { id: "s8_lt_x",     name: "Chocobo: Withdraw",        tag: "Companion", role: "flex", lv: 1, hint: "Dismiss Chocobo (or Defender Stance)", tip: "Dismisses companion cleanly if needed." },
-              b:     { id: "s8_lt_b",     name: "Chocobo: Healer Stance",   tag: "Solo Sustain", role: "heal", lv: 1, hint: "Choco Medica/Cure for solo Hunts & FATEs", tip: "Switch to Healer Stance so your Chocobo heals you nonstop while you spam Glare III / Holy III on Clan Nutsy marks!" },
-              a:     { id: "s8_lt_a",     name: "Chocobo: Attacker Stance", tag: "Solo DPS", role: "dps", lv: 1, hint: "Extra companion DPS for easy marks", tip: "Speeds up overworld kills when you don't need extra healing." }
+              up:    { id: "s8_lt_up",    effect: "Swap to Paladin",      name: "Gear Set: PLD",            tag: "Tank", role: "mit", lv: 1, hint: "1-tap job swap", tip: "Drag your Paladin Gear Set from Character > Gear Set List." },
+              left:  { id: "s8_lt_left",  effect: "Swap WHM / SGE",       name: "Gear Set: Healer",         tag: "Healer", role: "heal", lv: 1, hint: "1-tap healer swap", tip: "Instant 1-tap swap between your Healer sets out of combat." },
+              right: { id: "s8_lt_right", effect: "Swap to Gunbreaker",   name: "Gear Set: GNB",            tag: "Tank", role: "mit", lv: 1, hint: "1-tap job swap", tip: "Drag your Gunbreaker Gear Set here." },
+              down:  { id: "s8_lt_down",  effect: "Focus <2> / <t>",      name: "Re-Focus Macro",           tag: "Macro #1", role: "util", lv: 1, hint: "Same LT+↓ slot as Set 1", tip: "Identical coordinate whether you are on Set 1 or Set 8." },
+              y:     { id: "s8_lt_y",     effect: "Hybrid AI Stance",     name: "Chocobo: Free Stance",     tag: "Chocobo", role: "util", lv: 1, hint: "Balanced heal + attack", tip: "Actions & Traits > Companion > Free Stance." },
+              x:     { id: "s8_lt_x",     effect: "Dismiss Companion",    name: "Chocobo: Withdraw",        tag: "Chocobo", role: "flex", lv: 1, hint: "Or Defender Stance", tip: "Dismisses companion cleanly if needed." },
+              b:     { id: "s8_lt_b",     effect: "Chocobo Heals You",    name: "Chocobo: Healer Stance",   tag: "Sustain", role: "heal", lv: 1, hint: "Best for solo Hunts/FATEs", tip: "Chocobo casts Choco Cure/Medica nonstop while you spam Glare III / Holy III on Clan Nutsy marks!" },
+              a:     { id: "s8_lt_a",     effect: "Chocobo Extra DPS",    name: "Chocobo: Attacker Stance", tag: "Attack", role: "dps", lv: 1, hint: "Faster easy mark kills", tip: "Speeds up overworld kills when you don't need extra healing." }
             }
           },
           right: {
-            trigger: "HOLD RT (Set 8)",
-            summary: "Set 8 Right: Mount, Chocobo Summon & Teleport",
+            deckTag: "SET 8 R",
+            triggerShort: "RT",
+            triggerFull: "HOLD RT (Set 8)",
+            rightHead: "Travel &\nSummon",
             tone: "rt",
             slots: {
-              up:    { id: "s8_rt_up",    name: "Teleport",          tag: "Aetheryte", role: "util", lv: 1, hint: "Open Teleport list (stationary cast)", tip: "Fast Aetheryte travel across Solution Nine, Tuliyollal, and Hunt zones." },
-              left:  { id: "s8_rt_left",  name: "Gear Set: DRG",     tag: "Quick Swap", role: "dps", lv: 1, hint: "Optional 1-tap Dragoon swap (or Dig)", tip: "Drag Dragoon Gear Set or Treasure Map Dig here." },
-              right: { id: "s8_rt_right", name: "Gear Set: DNC",     tag: "Quick Swap", role: "dps", lv: 1, hint: "Optional 1-tap Dancer swap (or Repair)", tip: "Drag Dancer Gear Set or General Action Repair here." },
-              down:  { id: "s8_rt_down",  name: "Return",            tag: "15m Home", role: "util", lv: 1, hint: "Free Return to Home Point Aetheryte", tip: "Set Solution Nine or Tuliyollal as your Home Point for free 0-gil returns." },
-              y:     { id: "s8_rt_y",     name: "Gysahl Greens",     tag: "30m Summon", role: "heal", lv: 1, hint: "Summon Chocobo (+30m; stack up to 60m)", tip: "Drag Gysahl Greens straight from your Inventory onto RT+Y." },
-              x:     { id: "s8_rt_x",     name: "Aetheryte Compass", tag: "Collection", role: "util", lv: 1, hint: "Locate nearest Aether Current", tip: "Assigned from Duty > Collection > Aetheryte Compass." },
-              b:     { id: "s8_rt_b",     name: "Mount Roulette",    tag: "Flight", role: "util", lv: 1, hint: "Primary thumb button to mount & fly", tip: "Natural resting B button for effortless mounting between FATEs and Hunt marks." },
-              a:     { id: "s8_rt_a",     name: "Sprint (Backup)",   tag: "60s Recast", role: "util", lv: 1, hint: "Visual cooldown tracker (L3 stays primary)", tip: "Shows Sprint's 60s recast timer visually while L3 remains your main click." }
+              up:    { id: "s8_rt_up",    effect: "Aetheryte List",       name: "Teleport",          tag: "Travel", role: "util", lv: 1, hint: "Fast zone teleport", tip: "Fast Aetheryte travel across Solution Nine, Tuliyollal, and Hunt zones." },
+              left:  { id: "s8_rt_left",  effect: "Swap to Dragoon",      name: "Gear Set: DRG",     tag: "DPS", role: "dps", lv: 1, hint: "1-tap job swap (or Dig)", tip: "Drag Dragoon Gear Set or Treasure Map Dig here." },
+              right: { id: "s8_rt_right", effect: "Swap to Dancer",       name: "Gear Set: DNC",     tag: "DPS", role: "dps", lv: 1, hint: "1-tap job swap (or Repair)", tip: "Drag Dancer Gear Set or General Action Repair here." },
+              down:  { id: "s8_rt_down",  effect: "Free Home Teleport",   name: "Return",            tag: "15m CD", role: "util", lv: 1, hint: "0-gil Home Point return", tip: "Set Solution Nine or Tuliyollal as your Home Point for free 0-gil returns." },
+              y:     { id: "s8_rt_y",     effect: "Summon Chocobo",       name: "Gysahl Greens",     tag: "30m", role: "heal", lv: 1, hint: "Inventory item (+30m timer)", tip: "Drag Gysahl Greens straight from your Inventory onto RT+Y." },
+              x:     { id: "s8_rt_x",     effect: "Find Aether Current",  name: "Aetheryte Compass", tag: "Compass", role: "util", lv: 1, hint: "Duty > Collection", tip: "Assigned from Duty > Collection > Aetheryte Compass." },
+              b:     { id: "s8_rt_b",     effect: "Mount & Fly",          name: "Mount Roulette",    tag: "Mount", role: "util", lv: 1, hint: "Primary travel button", tip: "Natural resting B button for effortless mounting between FATEs and Hunt marks." },
+              a:     { id: "s8_rt_a",     effect: "Sprint Recast Icon",   name: "Sprint (Backup)",   tag: "60s", role: "util", lv: 1, hint: "L3 remains main click", tip: "Shows Sprint's 60s recast timer visually while L3 remains your main click." }
             }
           }
         }
@@ -1308,37 +1373,36 @@
 
     const STATE = {
       job: "WHM",
-      view: "full", // 'full' | 'wxhb'
+      view: "full",
       sync: 100,
       activeChordId: null,
       roleFilter: null,
-      selectedSlot: null // { name, chord, tag, tip }
+      selectedSlot: null
     };
 
-    const DPAD_LAYOUT = [
-      { key: "up",    pos: "pos-top",    cap: "↑", kishi: "" },
-      { key: "left",  pos: "pos-left",   cap: "←", kishi: "L4" },
-      { key: "right", pos: "pos-right",  cap: "→", kishi: "R4" },
-      { key: "down",  pos: "pos-bottom", cap: "↓", kishi: "" }
-    ];
-
-    const FACE_LAYOUT = [
-      { key: "y", pos: "pos-top",    cap: "Y", kishi: "" },
-      { key: "x", pos: "pos-left",   cap: "X", kishi: "" },
-      { key: "b", pos: "pos-right",  cap: "B", kishi: "" },
-      { key: "a", pos: "pos-bottom", cap: "A", kishi: "" }
+    const SLOT_CELLS = [
+      { key: "up",    cell: "cell-dpad-up",    cap: "↑", kishi: "" },
+      { key: "left",  cell: "cell-dpad-left",  cap: "←", kishi: "L4" },
+      { key: "right", cell: "cell-dpad-right", cap: "→", kishi: "R4" },
+      { key: "down",  cell: "cell-dpad-down",  cap: "↓", kishi: "" },
+      { key: "y",     cell: "cell-face-y",     cap: "Y", kishi: "" },
+      { key: "x",     cell: "cell-face-x",     cap: "X", kishi: "" },
+      { key: "b",     cell: "cell-face-b",     cap: "B", kishi: "" },
+      { key: "a",     cell: "cell-face-a",     cap: "A", kishi: "" }
     ];
 
     function resolveSyncView(slot, syncLv) {
       const locked = slot.lv > syncLv;
+      let displayEffect = slot.effect || slot.name;
       let displayName = slot.name;
       let displayChain = slot.chain || "";
-      let displayHint = slot.hint;
-      let syncWarn = locked ? `Unlocks at Lv.${slot.lv}` : "";
+      let displayHint = slot.hint || "";
+      let syncWarn = locked ? `Lv.${slot.lv}` : "";
 
       if (!locked && Array.isArray(slot.syncRules)) {
         for (const rule of slot.syncRules) {
           if (syncLv <= rule.max) {
+            if (rule.effect) displayEffect = rule.effect;
             if (rule.name) displayName = rule.name;
             if (typeof rule.chain === "string") displayChain = rule.chain;
             if (rule.hint) displayHint = rule.hint;
@@ -1347,7 +1411,7 @@
           }
         }
       }
-      return { locked, displayName, displayChain, displayHint, syncWarn };
+      return { locked, displayEffect, displayName, displayChain, displayHint, syncWarn };
     }
 
     function escapeHtml(str) {
@@ -1360,36 +1424,39 @@
 
     function buildSlotMap(jobObj) {
       const map = {};
-      const registerHalf = (half, setLabel) => {
+      const registerHalf = (half) => {
         if (!half) return;
-        const allButtons = [...DPAD_LAYOUT, ...FACE_LAYOUT];
-        for (const btn of allButtons) {
+        for (const btn of SLOT_CELLS) {
           const s = half.slots[btn.key];
           if (s) {
-            const kishiSuffix = btn.kishi ? ` (or Kishi ${btn.kishi})` : "";
+            const kishiSuffix = btn.kishi ? ` (Kishi ${btn.kishi})` : "";
             map[s.id] = {
               ...s,
-              fullChord: `${half.trigger} + ${btn.cap}${kishiSuffix} [${setLabel}]`
+              fullChord: `${half.triggerFull} + ${btn.cap}${kishiSuffix}`
             };
           }
         }
       };
       if (jobObj.set2) {
-        registerHalf(jobObj.set2.left, "Set 2 WXHB");
-        registerHalf(jobObj.set2.right, "Set 2 WXHB");
+        registerHalf(jobObj.set2.left);
+        registerHalf(jobObj.set2.right);
       }
       if (jobObj.set1) {
-        const lbl = jobObj.code === "SET8" ? "Shared Set 8" : "Set 1 Primary";
-        registerHalf(jobObj.set1.left, lbl);
-        registerHalf(jobObj.set1.right, lbl);
+        registerHalf(jobObj.set1.left);
+        registerHalf(jobObj.set1.right);
       }
       return map;
     }
 
-    function renderCluster(half, layoutDefs, captionText, activeChordSteps) {
-      const tilesHtml = layoutDefs.map((btn) => {
+    function renderHalfPanel(half, activeChordSteps) {
+      const panelToneClass = half.tone === "lt" ? "panel-tone-lt" : "panel-tone-rt";
+      const cornerToneClass = half.tone === "lt" ? "corner-box-lt" : "corner-box-rt";
+      const rightLines = escapeHtml(half.rightHead).replace(/\n/g, "<br>");
+
+      const tilesHtml = SLOT_CELLS.map((btn) => {
         const slot = half.slots[btn.key];
         const syncInfo = resolveSyncView(slot, STATE.sync);
+
         const stepIndices = [];
         if (activeChordSteps) {
           activeChordSteps.forEach((sid, idx) => {
@@ -1403,14 +1470,13 @@
 
         const classes = [
           "action-tile",
-          btn.pos,
+          `tile-role-${slot.role || "util"}`,
+          btn.cell,
           syncInfo.locked ? "is-sync-locked" : "",
           isDimmed ? "is-dimmed" : "",
           isChordHit ? "is-chord-hit" : "",
           isSelected ? "is-selected" : ""
         ].filter(Boolean).join(" ");
-
-        const roleClass = `role-tag role-${slot.role || "util"}`;
 
         return `
           <button type="button" class="${classes}" data-slot-id="${escapeHtml(slot.id)}">
@@ -1420,55 +1486,43 @@
                 <span class="btn-cap">${escapeHtml(btn.cap)}</span>
                 ${btn.kishi ? `<span class="kishi-cap">${escapeHtml(btn.kishi)}</span>` : ""}
               </span>
-              <span class="${roleClass}">${escapeHtml(slot.tag)}</span>
+              <span class="tile-cd">${escapeHtml(syncInfo.syncWarn || slot.tag)}</span>
             </div>
-            <div>
-              <div class="tile-name">${escapeHtml(syncInfo.displayName)}</div>
-              ${syncInfo.displayChain ? `<div class="tile-chain">${escapeHtml(syncInfo.displayChain)}</div>` : ""}
+            <div class="tile-effect">${escapeHtml(syncInfo.displayEffect)}</div>
+            <div class="tile-meta">
+              <div class="tile-name">${escapeHtml(syncInfo.displayName)}${syncInfo.displayChain ? ` <span class="tile-chain">${escapeHtml(syncInfo.displayChain)}</span>` : ""}</div>
+              <div class="tile-hint">${escapeHtml(syncInfo.displayHint)}</div>
             </div>
-            <div class="tile-hint">${escapeHtml(syncInfo.displayHint)}</div>
-            ${syncInfo.syncWarn ? `<div class="tile-sync-warn">${escapeHtml(syncInfo.syncWarn)}</div>` : ""}
           </button>
         `;
       }).join("");
 
       return `
-        <div class="cluster-wrap">
-          <div class="cluster-caption">${escapeHtml(captionText)}</div>
-          <div class="diamond-grid">${tilesHtml}</div>
-        </div>
-      `;
-    }
+        <div class="trigger-panel ${panelToneClass}">
+          <div class="xhb-half-grid">
+            <div class="corner-box ${cornerToneClass} cell-head-left" aria-label="${escapeHtml(half.triggerFull)}">
+              <span class="corner-deck-tag">${escapeHtml(half.deckTag)}</span>
+              <span class="corner-trigger">${escapeHtml(half.triggerShort)}</span>
+            </div>
 
-    function renderHalfPanel(half, activeChordSteps) {
-      const badgeClass = half.tone === "lt" ? "trigger-badge trigger-lt-first" : "trigger-badge trigger-rt-first";
-      return `
-        <div class="trigger-panel">
-          <div class="panel-header">
-            <span class="${badgeClass}">${escapeHtml(half.trigger)}</span>
-            <span class="panel-summary">${escapeHtml(half.summary)}</span>
-          </div>
-          <div class="clusters-grid">
-            ${renderCluster(half, DPAD_LAYOUT, "D-Pad (+ / Kishi L4·R4)", activeChordSteps)}
-            <div class="cluster-divider"></div>
-            ${renderCluster(half, FACE_LAYOUT, "Face Diamond (Y · X · B · A)", activeChordSteps)}
+            <div class="cell-mid-sep" aria-hidden="true"></div>
+
+            <div class="corner-box cell-head-right">
+              <span class="corner-summary">${rightLines}</span>
+            </div>
+
+            ${tilesHtml}
           </div>
         </div>
       `;
     }
 
-    function renderDeckSection(deckObj, activeChordSteps) {
+    function renderDeckRow(deckObj, activeChordSteps) {
       if (!deckObj) return "";
       return `
-        <section class="deck-section">
-          <div class="deck-heading-row">
-            <h2 class="deck-title">${escapeHtml(deckObj.title)}</h2>
-            <span class="deck-subtitle">${escapeHtml(deckObj.subtitle)}</span>
-          </div>
-          <div class="halves-grid">
-            ${renderHalfPanel(deckObj.left, activeChordSteps)}
-            ${renderHalfPanel(deckObj.right, activeChordSteps)}
-          </div>
+        <section class="halves-grid">
+          ${renderHalfPanel(deckObj.left, activeChordSteps)}
+          ${renderHalfPanel(deckObj.right, activeChordSteps)}
         </section>
       `;
     }
@@ -1482,14 +1536,13 @@
       appRoot.classList.toggle("is-wxhb-zoom", isWxhbOnly);
 
       // 1. Job Tabs
-      const jobTabsEl = document.getElementById("jobTabs");
-      jobTabsEl.innerHTML = Object.values(JOBS).map((j) => `
+      document.getElementById("jobTabs").innerHTML = Object.values(JOBS).map((j) => `
         <button id="jobTab_${j.code}" type="button" class="ctrl-btn ${STATE.job === j.code ? "is-active" : ""}" data-job="${j.code}">
           ${escapeHtml(j.code === "SET8" ? "Set 8" : j.code)}
         </button>
       `).join("");
 
-      // 2. View & Sync button active states
+      // 2. View & Sync buttons
       document.querySelectorAll("#deckTabs .ctrl-btn").forEach((b) => {
         const disabled = STATE.job === "SET8" && b.dataset.view === "wxhb";
         b.disabled = disabled;
@@ -1501,7 +1554,7 @@
         b.classList.toggle("is-active", Number(b.dataset.sync) === STATE.sync);
       });
 
-      // 3. Stick Pill selection state
+      // 3. Stick Pills
       document.getElementById("l3StickBtn").classList.toggle("is-selected", STATE.selectedSlot && STATE.selectedSlot.id === "STICK_L3");
       document.getElementById("r3StickBtn").classList.toggle("is-selected", STATE.selectedSlot && STATE.selectedSlot.id === "STICK_R3");
 
@@ -1518,18 +1571,17 @@
         chordStripEl.innerHTML = "";
       }
 
-      // 5. Main Hotbar Canvas
+      // 5. Main Hotbar Canvas — Zero vertical title banners between top and bottom decks!
       const activeSteps = activeChord ? activeChord.steps : null;
       const canvasEl = document.getElementById("hotbarCanvas");
       if (STATE.job === "SET8") {
-        canvasEl.innerHTML = renderDeckSection(jobObj.set1, activeSteps);
+        canvasEl.innerHTML = renderDeckRow(jobObj.set1, activeSteps);
       } else if (isWxhbOnly) {
-        canvasEl.innerHTML = renderDeckSection(jobObj.set2, activeSteps);
+        canvasEl.innerHTML = renderDeckRow(jobObj.set2, activeSteps);
       } else {
-        canvasEl.innerHTML = renderDeckSection(jobObj.set2, activeSteps) + renderDeckSection(jobObj.set1, activeSteps);
+        canvasEl.innerHTML = renderDeckRow(jobObj.set2, activeSteps) + renderDeckRow(jobObj.set1, activeSteps);
       }
 
-      // Wire tile click handlers
       canvasEl.querySelectorAll(".action-tile").forEach((tile) => {
         tile.addEventListener("click", () => {
           const sid = tile.dataset.slotId;
@@ -1545,26 +1597,26 @@
       document.querySelectorAll(".legend-pill").forEach((btn) => {
         btn.classList.toggle("is-active", STATE.roleFilter === btn.dataset.role);
       });
-      const clearBtn = document.getElementById("clearFilterBtn");
-      clearBtn.style.display = (STATE.roleFilter || STATE.activeChordId || STATE.selectedSlot) ? "inline-block" : "none";
+      document.getElementById("clearFilterBtn").style.display =
+        (STATE.roleFilter || STATE.activeChordId || STATE.selectedSlot) ? "inline-block" : "none";
 
       // 7. Bottom Coaching Readout
       const inspectorEl = document.getElementById("inspectorBox");
       if (STATE.selectedSlot) {
         const s = STATE.selectedSlot;
-        const syncRes = s.lv ? resolveSyncView(s, STATE.sync) : { displayName: s.name, syncWarn: "" };
+        const syncRes = s.lv ? resolveSyncView(s, STATE.sync) : { displayEffect: s.effect, displayName: s.name, syncWarn: "" };
         inspectorEl.innerHTML = `
           <div class="inspector-headline">
-            <span>${escapeHtml(syncRes.displayName)}</span>
+            <span>${escapeHtml(syncRes.displayEffect)} — ${escapeHtml(syncRes.displayName)}</span>
             <span class="inspector-chord">${escapeHtml(s.fullChord || s.chord)}</span>
-            <span class="role-tag role-${s.role || "util"}">${escapeHtml(s.tag)}${s.lv ? ` • Lv.${s.lv}` : ""}</span>
+            <span>(${escapeHtml(s.tag)}${s.lv ? ` • Lv.${s.lv}` : ""})</span>
           </div>
-          <div class="inspector-body">${escapeHtml(s.tip)}${syncRes.syncWarn ? ` (${escapeHtml(syncRes.syncWarn)})` : ""}</div>
+          <div class="inspector-body">${escapeHtml(s.tip)}</div>
         `;
       } else if (activeChord) {
         inspectorEl.innerHTML = `
           <div class="inspector-headline">
-            <span>Chord Sequence: ${escapeHtml(activeChord.label)}</span>
+            <span>Chord: ${escapeHtml(activeChord.label)}</span>
             <span class="inspector-chord">Steps 1 → ${activeChord.steps.length}</span>
           </div>
           <div class="inspector-body">${escapeHtml(activeChord.note)}</div>
@@ -1572,23 +1624,20 @@
       } else {
         inspectorEl.innerHTML = `
           <div class="inspector-headline">
-            <span>${escapeHtml(jobObj.label)} — Lv.${STATE.sync} Reference</span>
+            <span>${escapeHtml(jobObj.label)} (Lv.${STATE.sync})</span>
           </div>
           <div class="inspector-body">${escapeHtml(jobObj.defaultInspectNote)}</div>
         `;
       }
     }
 
-    // Event Delegation for Controls
     document.getElementById("jobTabs").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-job]");
       if (!btn) return;
       STATE.job = btn.dataset.job;
       STATE.activeChordId = null;
       STATE.selectedSlot = null;
-      if (STATE.job === "SET8" && STATE.view === "wxhb") {
-        STATE.view = "full";
-      }
+      if (STATE.job === "SET8" && STATE.view === "wxhb") STATE.view = "full";
       renderAll();
     });
 
