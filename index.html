@@ -459,55 +459,20 @@
       box-shadow: 0 0 0 2px #fbbf24;
     }
 
-    /* Card Internal Typography — Crisp Single-Line Discipline */
-    .tile-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-
-    .btn-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
+    /* Card Internal Typography — Hero Effect Top-Left, CD + Button Stacked Top-Right */
+    .tile-upper {
+      display: block;
       min-width: 0;
     }
 
-    .btn-cap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 19px;
-      height: 18px;
-      padding: 0 4px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 850;
-      line-height: 1;
-      background-color: rgba(15, 23, 42, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-    }
-
-    html.light .btn-cap {
-      background-color: rgba(15, 23, 42, 0.82);
-    }
-
-    .kishi-cap {
-      display: inline-flex;
-      align-items: center;
-      height: 18px;
-      padding: 0 4px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 800;
-      background-color: rgba(245, 158, 11, 0.26);
-      color: #fde68a;
-    }
-
-    html.light .kishi-cap {
-      color: #92400e;
+    .tile-aside {
+      float: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      margin-left: 6px;
+      margin-bottom: 1px;
     }
 
     .tile-cd {
@@ -519,10 +484,29 @@
       line-height: 1.35;
     }
 
-    .tile-effect {
-      font-size: 14px;
+    .tile-btn-lbl {
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.1;
+      color: var(--muted-foreground, #9aa6b4);
+      white-space: nowrap;
+      padding-right: 1px;
+    }
+
+    .kishi-inline {
       font-weight: 850;
-      line-height: 1.12;
+      color: #fde68a;
+      margin-left: 2px;
+    }
+
+    html.light .kishi-inline {
+      color: #92400e;
+    }
+
+    .tile-effect {
+      font-size: 15.5px;
+      font-weight: 850;
+      line-height: 1.13;
       letter-spacing: -0.015em;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -531,10 +515,11 @@
     }
 
     .is-wxhb-zoom .tile-effect {
-      font-size: 19px;
+      font-size: 20px;
     }
 
     .tile-meta {
+      clear: both;
       display: flex;
       flex-direction: column;
       gap: 1px;
@@ -542,7 +527,7 @@
     }
 
     .tile-name {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 750;
       line-height: 1.15;
       color: var(--foreground, #eef2f7);
@@ -552,7 +537,7 @@
     }
 
     .is-wxhb-zoom .tile-name {
-      font-size: 15.5px;
+      font-size: 16px;
       white-space: normal;
     }
 
@@ -1497,14 +1482,13 @@
         return `
           <button type="button" class="${classes}" data-slot-id="${escapeHtml(slot.id)}">
             ${isChordHit ? `<span class="chord-step-badge">${stepIndices.join(",")}</span>` : ""}
-            <div class="tile-top">
-              <span class="btn-group">
-                <span class="btn-cap">${escapeHtml(btn.cap)}</span>
-                ${btn.kishi ? `<span class="kishi-cap">${escapeHtml(btn.kishi)}</span>` : ""}
+            <div class="tile-upper">
+              <span class="tile-aside">
+                <span class="tile-cd">${escapeHtml(syncInfo.syncWarn || slot.tag)}</span>
+                <span class="tile-btn-lbl">${escapeHtml(btn.cap)}${btn.kishi ? `<span class="kishi-inline">${escapeHtml(btn.kishi)}</span>` : ""}</span>
               </span>
-              <span class="tile-cd">${escapeHtml(syncInfo.syncWarn || slot.tag)}</span>
+              <div class="tile-effect">${escapeHtml(syncInfo.displayEffect)}</div>
             </div>
-            <div class="tile-effect">${escapeHtml(syncInfo.displayEffect)}</div>
             <div class="tile-meta">
               <div class="tile-name">${escapeHtml(syncInfo.displayName)}${syncInfo.displayChain ? ` <span class="tile-chain">${escapeHtml(syncInfo.displayChain)}</span>` : ""}</div>
               <div class="tile-hint">${escapeHtml(syncInfo.displayHint)}</div>
