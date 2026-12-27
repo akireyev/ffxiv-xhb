@@ -143,6 +143,16 @@
       border-color: var(--foreground, #eef2f7);
     }
 
+    .ctrl-btn.is-awake {
+      background-color: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    html.light .ctrl-btn.is-awake {
+      color: #065f46;
+    }
+
     .sync-select {
       border: 1px solid var(--border, #2a3340);
       background-color: var(--background, #0b0f14);
@@ -1662,15 +1672,104 @@
       renderAll();
     });
 
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
+    let wakeLockSentinel = null;
+    let wakeLockPending = false;
+    const fsMediaQuery = window.matchMedia ? window.matchMedia("(display-mode: fullscreen)") : null;
+
+    function isDomFullscreen() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function isInFullscreen() {
+      return Boolean(isDomFullscreen() || (fsMediaQuery && fsMediaQuery.matches));
+    }
+
+    function updateFullscreenBtnUi() {
+      const btn = document.getElementById("fullscreenBtn");
+      if (!btn) return;
+      const inFs = isInFullscreen();
+      const domFs = isDomFullscreen();
+      const hasLock = Boolean(wakeLockSentinel && !wakeLockSentinel.released);
+      btn.classList.toggle("is-awake", inFs && hasLock);
+      btn.setAttribute("aria-pressed", String(inFs));
+      if (inFs) {
+        const prefix = domFs ? "Exit FS" : "FS";
+        btn.textContent = hasLock ? `${prefix} • Awake` : prefix;
+        btn.title = hasLock
+          ? "Fullscreen active — Screen Wake Lock keeping display awake (F or Esc to exit)"
+          : "Fullscreen active (F or Esc to exit)";
       } else {
-        document.exitFullscreen?.().catch(() => {});
+        btn.textContent = "Fullscreen";
+        btn.title = "Toggle Fullscreen & Screen Wake Lock (F)";
+      }
+    }
+
+    async function releaseWakeLock() {
+      const current = wakeLockSentinel;
+      wakeLockSentinel = null;
+      if (current && !current.released) {
+        try {
+          await current.release();
+        } catch (_) {}
+      }
+      updateFullscreenBtnUi();
+    }
+
+    async function syncWakeLock() {
+      const shouldHold = isInFullscreen() && document.visibilityState === "visible";
+      if (!shouldHold) {
+        await releaseWakeLock();
+        return;
+      }
+
+      updateFullscreenBtnUi();
+      if (!("wakeLock" in navigator) || !navigator.wakeLock?.request) return;
+      if ((wakeLockSentinel && !wakeLockSentinel.released) || wakeLockPending) return;
+
+      wakeLockPending = true;
+      try {
+        const sentinel = await navigator.wakeLock.request("screen");
+        if (!(isInFullscreen() && document.visibilityState === "visible")) {
+          await sentinel.release().catch(() => {});
+        } else {
+          wakeLockSentinel = sentinel;
+          sentinel.addEventListener("release", () => {
+            if (wakeLockSentinel === sentinel) {
+              wakeLockSentinel = null;
+            }
+            updateFullscreenBtnUi();
+          });
+        }
+      } catch (_) {
+        // Wake lock denied (e.g., OS Energy Saver or policy)
+      } finally {
+        wakeLockPending = false;
+        updateFullscreenBtnUi();
+      }
+    }
+
+    function toggleFullscreen() {
+      const docEl = document.documentElement;
+      if (!isDomFullscreen()) {
+        const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+        if (req) {
+          Promise.resolve(req.call(docEl)).then(syncWakeLock).catch(() => {});
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) {
+          Promise.resolve(exit.call(document)).then(syncWakeLock).catch(() => {});
+        }
       }
     }
 
     document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", syncWakeLock);
+    document.addEventListener("webkitfullscreenchange", syncWakeLock);
+    document.addEventListener("visibilitychange", syncWakeLock);
+    if (fsMediaQuery?.addEventListener) {
+      fsMediaQuery.addEventListener("change", syncWakeLock);
+    }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -1691,6 +1790,7 @@
     } catch (_) {}
 
     renderAll();
+    syncWakeLock();
   </script>
 </body>
 </html>
